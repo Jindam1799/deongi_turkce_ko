@@ -1,6 +1,6 @@
 /* © 2026 JINDAM LANGUAGE LAB (WONJU) · 무단 복제·재배포 금지 */
-/* 덩이 터키어 · A1 기초 단어 (터키어|한국어 뜻|예문=번역;예문=번역) */
-(window.LEVELS=window.LEVELS||[]).push({id:'A1-A2',name:'A1',nameKo:'A1 · 기초',text:`
+/* 덩이 터키어 · 첫걸음: 여행·생활 단어 (터키어|한국어 뜻|예문=번역;예문=번역) */
+(window.LEVELS=window.LEVELS||[]).push({id:'START',name:'첫걸음',nameKo:'첫걸음 · 여행·생활',text:`
 #인사와 기본 표현 (selamlaşma)
 merhaba|안녕하세요, 안녕|Merhaba, nasılsın?=안녕, 잘 지내?
 günaydın|좋은 아침이에요|Günaydın anne!=엄마, 좋은 아침!

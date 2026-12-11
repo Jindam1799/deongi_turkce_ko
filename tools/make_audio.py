@@ -9,6 +9,7 @@
 - tools/tts_texts.json 의 문장을 에멜(여)·아흐메트(남) 목소리로 만들어요.
 - 이미 만든 소리는 tools/.tts_cache 에 남겨 두고, 새 문장만 Azure에 요청해요.
 - 결과: audio/v1/emel/00.bin … ff.bin (+ .json 색인) — 앱이 바로 읽는 형식이에요.
+- 한 목소리만: python3 tools/make_audio.py emel
 - 필요한 것: 파이썬 3만 있으면 돼요 (추가 설치 없음).
 """
 import hashlib, json, os, sys, time, urllib.request, urllib.error
@@ -60,7 +61,10 @@ def main():
     key = os.environ.get('AZURE_KEY', '').strip()
     region = os.environ.get('AZURE_REGION', '').strip()
     texts = json.load(open(TEXTS, encoding='utf-8'))
+    only = [a for a in sys.argv[1:] if a in VOICES]  # 예: python3 tools/make_audio.py emel  (한 목소리만)
     for vid, vname in VOICES.items():
+        if only and vid not in only:
+            continue
         cdir = os.path.join(CACHE, vid); os.makedirs(cdir, exist_ok=True)
         todo = [t for t in texts if not os.path.exists(os.path.join(cdir, hashlib.sha1(t.encode()).hexdigest() + '.mp3'))]
         if todo and (not key or not region):

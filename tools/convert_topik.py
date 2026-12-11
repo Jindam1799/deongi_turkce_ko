@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""토픽 버전(korece_turkce_topik)의 A1–A2, B1–B2 단어를 터키어 학습용으로 뒤집어요.
+사용: python3 tools/convert_topik.py ../korece_turkce_topik
+결과: data/a12.js, data/b12.js, tools/convert_review.md (검수 목록)
+"""
+import re, sys, os, collections
+SRC = sys.argv[1] if len(sys.argv) > 1 else '../korece_turkce_topik'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LEVELS = [('A1-A2', 'A1–A2', 'A1–A2 · 초급', ['a12']), ('B1-B2', 'B1–B2', 'B1–B2 · 중급', ['b11', 'b12', 'b21', 'b22'])]
+ROMAN = set('kimchi kimçi bulgogi hanbok soju makgeolli tteok ttok kimbap bibimbap won von taekwondo tekvando hangıl hangul hangeul chuseok çuseok seollal ondol pansori kimjang gimjang samgyeopsal tteokbokki jjajangmyeon japchae naengmyeon ramyeon ramen yut hanok hanji gayageum kimçi'.split())
+KEEP_VERBS = ('있다', '없다', '되다', '하다', '나다', '들다', '듣다', '오다', '가다')
+
+def tlow(s):
+    return s.replace('I', 'ı').replace('İ', 'i').lower()
+
+def head(g):
+    g = re.sub(r'\([^)]*\)', ' ', g)
+    g = re.split(r'[,;]', g)[0]
+    g = g.split('/')[0]
+    return re.sub(r'\s+', ' ', g).strip(' .…')
+
+def fix_pair(k, t):
+    k, t = k.strip(), re.sub(r'\s+', ' ', re.sub(r'\s*\([^)]*\)', '', t)).strip()
+    if t.endswith(' olmak'):
+        last = k.split()[-1] if k.split() else ''
+        if not last.endswith(KEEP_VERBS):
+            t = t[:-6].rstrip()
+    return k, t
+
+def load_start():
+    s = open(os.path.join(ROOT, 'data', 'a1.js'), encoding='utf-8').read()
+    return {tlow(re.sub('#\\d', '', l.split('|')[0])) for l in s.split('\n') if '|' in l and not l.startswith('#')}
+
+def main():
+    seen = load_start()
+    review = ['# 토픽 버전 → 덩이 터키어 변환 검수 목록', '']
+    for lid, name, nameKo, files in LEVELS:
+        units = collections.OrderedDict(); entry = {}; skipped = []; merged = 0
+        for f in files:
+            unit = '기타'
+            for l in open(os.path.join(SRC, 'data', f + '.js'), encoding='utf-8').read().split('\n'):
+                if l.startswith('#'):
+                    unit = l[1:].strip(); continue
+                if '|' not in l or l.startswith('(window'):
+                    continue
+                p = l.split('|')
+                ko = re.sub('#\\d', '', p[0]).strip(); gl = p[1].strip(); ps = p[2] if len(p) > 2 else ''
+                h = head(gl); key = tlow(h)
+                why = ''
+                if not h: why = '뜻 없음'
+                elif len(h.split()) > 5 or '...' in h or '…' in h: why = '설명문'
+                elif 'Kore' in gl and not h.startswith('Kore'): why = '한국 고유'
+                elif key in ROMAN or any(w in ROMAN for w in key.split()): why = '한국어 음역'
+                elif re.search(r'say[aı]c', gl): why = '단위 명사'
+                if why:
+                    skipped.append(f'{ko} = {gl}  ({why})'); continue
+                if key in seen and key not in entry:
+                    skipped.append(f'{ko} = {gl}  (앞 단계에 있음: {h})'); continue
+                pairs = []
+                for x in ps.split(';'):
+                    if '=' in x:
+                        k, t = fix_pair(*x.split('=', 1))
+                        if k and t: pairs.append((t, k))
+                if key in entry:
+                    e = entry[key]; merged += 1
+                    if ko not in e['ko'] and len(e['ko']) < 4: e['ko'].append(ko)
+                    for pr in pairs:
+                        if len(e['pairs']) < 2 and pr not in e['pairs']: e['pairs'].append(pr)
+                    continue
+                e = {'tr': h, 'ko': [ko], 'pairs': pairs[:2]}
+                entry[key] = e; seen.add(key)
+                units.setdefault(unit, []).append(e)
+        out = []
+        for u, ws in units.items():
+            n = -(-len(ws) // 50); size = -(-len(ws) // n)
+            for i in range(n):
+                part = ws[i * size:(i + 1) * size]
+                if not part: continue
+                nm = u if n == 1 else (u.replace(' (', f' {i+1} (', 1) if ' (' in u else f'{u} {i+1}')
+                out.append('#' + nm)
+                for e in part:
+                    ps = ';'.join(f'{t}={k}' for t, k in e['pairs'])
+                    out.append(f"{e['tr']}|{', '.join(e['ko'])}|{ps}")
+        fn = {'A1-A2': 'a12', 'B1-B2': 'b12'}[lid]
+        body = '\n'.join(out).replace('`', "'").replace('${', '$ {')
+        js = (f"/* © 2026 JINDAM LANGUAGE LAB (WONJU) · 무단 복제·재배포 금지 */\n"
+              f"/* 덩이 터키어 · {name} (토픽 버전 단어를 뒤집어 만듦: tools/convert_topik.py) */\n"
+              f"(window.LEVELS=window.LEVELS||[]).push({{id:'{lid}',name:'{name}',nameKo:'{nameKo}',text:`\n{body}\n`}});\n")
+        open(os.path.join(ROOT, 'data', fn + '.js'), 'w', encoding='utf-8').write(js)
+        cnt = sum(len(v) for v in units.values())
+        print(lid, '단어', cnt, '합침', merged, '뺌', len(skipped))
+        review += [f'## {name}: 단어 {cnt}개 · 같은 터키어 합침 {merged}건 · 뺀 것 {len(skipped)}개', '', '### 뺀 단어', ''] + ['- ' + s for s in skipped] + ['']
+    open(os.path.join(ROOT, 'tools', 'convert_review.md'), 'w', encoding='utf-8').write('\n'.join(review))
+
+main()
