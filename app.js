@@ -41,6 +41,8 @@ LEVELS.forEach(L=>L.words.forEach(w=>{if(!w.grp)w.grp=L.id}));
 const ORDER=['START','A1-A2','B1-B2'];
 LEVELS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
 const ALL=LEVELS.flatMap(L=>L.words);
+// 덩이맨 단어: 첫걸음·A1–A2의 4~9글자 한 단어 명사 [터키어, 한국어 뜻]
+if(!window.NOUNS)window.NOUNS=ALL.filter(w=>!w.parent&&(w.grp==='START'||w.grp==='A1-A2')&&/^[a-zçğıöşü]{4,9}$/.test(w.ko)&&!/다(\s|,|$)/.test(w.tr)).map(w=>[w.ko,w.tr.split(',').slice(0,2).join(',')]);
 const lvOf=w=>(w.parent||w).grp;
 const BYID=new Map();ALL.forEach(w=>{BYID.set(w.id,w);w.pairs.forEach(p=>BYID.set(p.id,p))});
 const lvById=id=>LEVELS.find(L=>L.id===id)||LEVELS[0];
@@ -579,6 +581,7 @@ function renderTab(t){const ko=S.lang==='ko';
  if(t==='gram'){$('tabGram').innerHTML=grTab();$('tabGram').querySelectorAll('[data-gr]').forEach(b=>b.onclick=()=>grOpen(b.dataset.gr));$('tabGram').querySelectorAll('.grgrp>.grsec').forEach(b=>b.onclick=()=>{const d=b.parentNode,o=!d.classList.contains('open');d.classList.toggle('open',o);b.setAttribute('aria-expanded',o);GR_OPEN[d.dataset.grg]=o})}
  if(t==='more'){const it=(id,i,b,s,tag)=>`<button class="mitem" type="button" data-mo="${id}"><span class="mi">${i}</span><span><b>${b}</b><small>${s}</small></span>${tag?`<span class="tag">${tag}</span>`:''}</button>`;
   $('tabMore').innerHTML=`<h2 class="hph">${L2('Daha fazla','더보기')}</h2><p class="msec">${L2('Oyunlar','게임')}</p><div class="mlist">
+   ${it('hman','🎈','덩이맨','매일 터키어 단어 하나 · 글자를 맞혀 덩이를 구해요')}
    ${it('daily','📜',L2('Günün sorusu','오늘의 퀴즈'),L2('Her gün yeni bir soru','매일 새 문제'))}
    ${it('cat','🐱',L2('Çatı Kedisi Tarçın','지붕 고양이 타르친'),L2('Günün mini oyunu · her gün 1 ücretsiz tur','오늘의 미니게임 · 하루 1판 무료'),crFree()?'🆓':'🎬')}</div>
    <p class="msec">${L2('Diğer','기타')}</p><div class="mlist">
@@ -609,7 +612,7 @@ function renderHome(){try{npShow(npCur);renderNameTag()}catch(e){}
  $('selUnit').innerHTML=`<option value="all">${esc(t('allUnits'))}</option>`+units.map(u=>`<option value="${esc(u.key)}"${u.key===S.unit?' selected':''}>${esc(t('unitN',u.key))} · ${u.words.length}</option>`).join('')+(curLevel().trial?`<option disabled>🔒 ${esc(L2('Tam paket yakında','전체 버전은 곧 공개'))}${curLevel().full?` · +${curLevel().full-curLevel().words.length}`:''}</option>`:'');
  {const g=$('lvGrid');if(g){const ko=S.lang==='ko',tag={SAJA:'🆓',SOKDAM:'🆓'};
   g.innerHTML=LEVELS.map(L=>{const n=L.words.filter(w=>status(w)==='ok').length,nm=ko&&L.nameKo?L.nameKo:L.name;
-   const sn=L.trial?({SAJA:ko?'사자성어':'Deyimler',SOKDAM:ko?'속담':'Atasözleri',TOPIK2:'TOPIK Ⅱ',HANJA:ko?'한자':'Hanca'}[L.id]||nm):nm;return `<button class="lvc${L.id===S.lv?' on':''}" type="button" data-lvc="${esc(L.id)}"><b>${esc(sn)}</b><small>${n} / ${L.words.length}${L.trial?`<span class="lt">🆓 ${ko?'체험':'deneme'}</span>`:''}</small><i><u style="width:${(n/L.words.length*100).toFixed(1)}%"></u></i></button>`}).join('');
+   const sn=nm.length>12?L.name:nm;return `<button class="lvc${L.id===S.lv?' on':''}" type="button" data-lvc="${esc(L.id)}"><b>${esc(sn)}</b><small>${n} / ${L.words.length}${L.trial?`<span class="lt">🆓 ${ko?'체험':'deneme'}</span>`:''}</small><i><u style="width:${(n/L.words.length*100).toFixed(1)}%"></u></i></button>`}).join('');
   g.querySelectorAll('[data-lvc]').forEach(b=>b.onclick=()=>{const v=b.dataset.lvc;if(v==='__A0'){openHangul();return}S.lv=v;S.unit='all';save();renderHome()})}}
  {const tb=$('trialNote');if(tb){tb.hidden=!curLevel().trial;tb.innerHTML=curLevel().trial?L2(`🆓 <b>Ücretsiz deneme:</b> ${curLevel().trialTr}. Tam paket yakında 🔒`,`🆓 <b>무료 체험:</b> ${curLevel().trialKo}. 전체 버전은 곧 공개 🔒`):''}}
  $('bStart').textContent=t('quiz')+' →';$('bCards').textContent=t('cards');$('bYaz').textContent=S.lang==='ko'?'쓰기':'Yazma';
@@ -2448,7 +2451,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['1.1','2026-12-11',{tr:['A1–A2 ve B1–B2 kelimeleri'],ko:['새 단계: A1–A2 초급 1,136개, B1–B2 중급 1,576개 — 토픽 버전 단어를 터키어 학습용으로 정리 (같은 터키어는 하나로 합치고, 한국에만 있는 말은 뺌), 예문 포함','지금까지의 A1 319개는 「첫걸음 · 여행·생활」로 이름이 바뀌어 맨 앞에 있어요','문법은 아슬르 선생님이 준비 중이에요 (곧 공개)']}],
+ ['1.1','2026-12-11',{tr:['A1–A2 ve B1–B2 kelimeleri'],ko:['새 단계: A1–A2 초급 1,200개, B1–B2 중급 1,500개 — 토픽 버전 단어를 터키어 학습용으로 정리 (같은 터키어는 하나로 합치고, 한국에만 있는 말은 뺌), 예문 포함','지금까지의 A1은 「첫걸음 · 여행 및 기초회화」 300개로 정리해 맨 앞에 있어요','덩이맨: 매일 터키어 단어 하나, 글자를 맞혀 풍선을 지켜요 (마지막 풍선에서 한국어 힌트)','문법은 아슬르 선생님이 준비 중이에요 (곧 공개)']}],
  ['1.0','2026-12-11',{tr:['Deongi Türkçe: Koreliler için Türkçe öğrenme uygulaması'],ko:['덩이 터키어 첫 버전: 한국 사람을 위한 터키어 공부 앱','A1 기초 단어 319개, 15개 주제 (인사, 숫자, 가족, 음식, 집, 장소, 교통, 시간, 날씨, 색과 모습, 몸, 동물, 학교와 일, 쇼핑, 동사), 단어마다 예문','퀴즈, 카드, 복습, 오늘의 퀴즈, 지붕 고양이 미니게임','터키어 음성: Azure 에멜(여)·아흐메트(남)']}]
 ];
 function renderNotes(){// tarihe göre grupla; yalnızca en yeni gün açık, diğerleri kapalı
@@ -3064,10 +3067,10 @@ $('mScroll').addEventListener('click',e=>{if(e.target.id==='mScroll'||e.target.c
  if(e.target.closest('.dqok'))closeScroll()});
 // ---------- 덩이맨 (Deongi'yi Kurtar): harf (자모) tahmin et; her yanlışta bir balon patlar, son balonda Türkçe ipucu ----------
 const HM_VS={'ㅘ':'ㅗㅏ','ㅙ':'ㅗㅐ','ㅚ':'ㅗㅣ','ㅝ':'ㅜㅓ','ㅞ':'ㅜㅔ','ㅟ':'ㅜㅣ','ㅢ':'ㅡㅣ'};
-const HM_KEYS=[['ㅂ','ㅈ','ㄷ','ㄱ','ㅅ','ㅛ','ㅕ','ㅑ','ㅐ','ㅔ'],['ㅁ','ㄴ','ㅇ','ㄹ','ㅎ','ㅗ','ㅓ','ㅏ','ㅣ'],['ㅋ','ㅌ','ㅊ','ㅍ','ㅠ','ㅜ','ㅡ'],['ㄲ','ㄸ','ㅃ','ㅆ','ㅉ','ㅒ','ㅖ']];
+const HM_KEYS=[['e','r','t','y','u','ı','o','p','ğ','ü'],['a','s','d','f','g','h','j','k','l','ş','i'],['z','c','v','b','n','m','ö','ç']];
 const HM_MAX=6,HM_COL=['#e8554e','#f0a030','#ffd54a','#5cb85c','#4aa3df','#9b6bd6'];
 let HM=null;
-function hmParts(ch){const [c,v,...j]=jamo(ch);return {c,v:[...(HM_VS[v]||v)],j}}
+function hmParts(ch){return {c:trLow(ch),v:[],j:[]}}
 function hmNew(){const W=window.NOUNS||[];if(!W.length)return;const d=dayNo(),n=W.length,g=d-20788,perm=seededShuf([...Array(n).keys()],911+Math.floor(g/n)*104729),k=W[perm[((g%n)+n)%n]];
  HM={d,ko:k[0],tr:k[1],syl:[...k[0]].map(hmParts),got:new Set(),bad:[],done:false,win:false};HM.need=new Set(HM.syl.flatMap(p=>[p.c,...p.v,...p.j]));
  const st=S.hm&&S.hm.d===d?S.hm:null;if(st){HM.got=new Set(st.got||[]);HM.bad=(st.bad||[]).slice();HM.done=!!st.done;HM.win=!!st.win;HM.cont=!!st.cont;HM.gu=!!st.gu;HM.show=HM.done;HM.restored=HM.done}}
@@ -3123,13 +3126,12 @@ function hmUI(){const left=HM_MAX-HM.bad.length,showHint=!HM.done&&left<=1;
   if(all.every(x=>HM.got.has(x)))return `<span class="hmbox full" lang="ko">${esc(sylTxt[i])}</span>`;
   if(HM.done&&HM.show&&!hmOffer())return `<span class="hmbox rev" lang="ko">${esc(sylTxt[i])}</span>`;
   // hece içindeki yerine göre: 초성 sol üst, dikey ünlü sağ, yatay ünlü orta alt, 받침 en alt
-  const H='ㅗㅛㅜㅠㅡ',g=x=>HM.got.has(x)?esc(x):'',vh=p.v.filter(x=>H.includes(x)),vv=p.v.filter(x=>!H.includes(x));
-  return `<span class="hmbox hmsyl" lang="ko"><i class="c">${g(p.c)}</i><i class="vv">${vv.map(g).join('')}</i><i class="vh${vv.length?'':' w'}">${vh.map(g).join('')}</i><i class="j">${p.j.map(g).join('')}</i></span>`});
+  return `<span class="hmbox hmltr"></span>`});
  const used=new Set([...HM.got,...HM.bad]);
  const kb=HM_KEYS.map(r=>`<div class="wdkr">${r.map(k=>`<button class="wdk ${HM.got.has(k)?'g':HM.bad.includes(k)?'b':''}" data-k="${k}"${used.has(k)||HM.done?' disabled':''}>${k}</button>`).join('')}</div>`).join('');
  hmPopup();
  $('hmUI').innerHTML=`<div class="hmword">${bx.join('')}</div>`+
-  `<div class="hminfo"><span>${L2(`${HM.syl.length} hece`,`${HM.syl.length}글자`)} · 🎈 ${left}/${HM_MAX}</span>${HM.bad.length?`<span class="hmbad">✗ <b lang="ko">${esc(HM.bad.join(' '))}</b></span>`:''}</div>`+
+  `<div class="hminfo"><span>${HM.syl.length}글자 · 🎈 ${left}/${HM_MAX}</span>${HM.bad.length?`<span class="hmbad">✗ <b lang="ko">${esc(HM.bad.join(' '))}</b></span>`:''}</div>`+
   (showHint?`<div class="hmhint">💡 ${L2('Son balon! İpucu','마지막 풍선! 힌트')}: <b>${esc(HM.tr)}</b></div>`:'')+
   `<div class="wdkb">${kb}</div>`}
 // sonuç penceresi: kelime, dinle düğmesi, anlam, eş kelimeler ve örnekler (otomatik okuma yok)
@@ -3141,7 +3143,7 @@ function hmPopup(){const p=$('hmPop');if(!p)return;if(!(HM&&HM.done&&HM.show)){p
  let rows='';try{const hit=ALL.find(x=>x.ko===HM.ko);if(hit)rows=(hit.pairs||[]).slice(0,4).map(q=>`<div class="hmex"><span lang="ko">${esc(q.ko)}</span><button class="say sm" data-say="${esc(q.ko)}" aria-label="${esc(t('listen'))}">${SPK}</button><small>${esc(q.tr)}</small></div>`).join('')}catch(e){}
  p.innerHTML=`<div class="hmcard ${HM.win?'win':'lose'}"><b class="hmres">${HM.win?L2('Deongi kurtuldu! 🎈','덩이를 구했어요! 🎈'):L2('Eyvah, Deongi suya düştü! 💦','앗, 덩이가 물에 빠졌어요! 💦')}</b>
   <div class="wdans"><span lang="ko">${esc(HM.ko)}</span><button class="say" data-say="${esc(HM.ko)}" aria-label="${esc(t('listen'))}">${SPK}</button></div><div class="wdtr">${esc(HM.tr)}</div>
-  ${rows?`<div class="hmexh">${L2('Eş kelimeler · örnekler','짝꿍어휘 · 예문')}</div><div class="hmexs">${rows}</div>`:''}
+  ${rows?`<div class="hmexh">${'예문'}</div><div class="hmexs">${rows}</div>`:''}
   <button class="primary" id="hmHome" style="width:100%;margin-top:10px">${esc(t('home'))}</button><p class="dqnote" style="text-align:center;margin:6px 0 0">${L2('Yarın yeni bir kelimeyle Deongi yine uçacak! 🎈','내일 새 단어로 덩이가 또 날아올라요! 🎈')}</p></div>`;
  p.hidden=false}
 // suya düşme sesi: filtreli gürültü (şapırtı) + inen kabarcık tonları

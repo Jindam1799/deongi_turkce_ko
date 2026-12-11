@@ -1,6 +1,6 @@
 /* © 2026 JINDAM LANGUAGE LAB (WONJU) · 무단 복제·재배포 금지 */
-/* 덩이 터키어 · 첫걸음: 여행·생활 단어 (터키어|한국어 뜻|예문=번역;예문=번역) */
-(window.LEVELS=window.LEVELS||[]).push({id:'START',name:'첫걸음',nameKo:'첫걸음 · 여행·생활',text:`
+/* 덩이 터키어 · 첫걸음: 여행 및 기초회화 (터키어|한국어 뜻|예문=번역;예문=번역) */
+(window.LEVELS=window.LEVELS||[]).push({id:'START',name:'여행 및 기초회화',nameKo:'첫걸음 · 여행 및 기초회화',text:`
 #인사와 기본 표현 (selamlaşma)
 merhaba|안녕하세요, 안녕|Merhaba, nasılsın?=안녕, 잘 지내?
 günaydın|좋은 아침이에요|Günaydın anne!=엄마, 좋은 아침!
@@ -56,7 +56,6 @@ yüz|100, 백|Yüz yıl önce.=100년 전에.
 bin|1000, 천|Bin lira çok para.=천 리라는 큰돈이에요.
 kaç|몇, 얼마|Kaç yaşındasın?=몇 살이야?
 yarım|반, 절반|Yarım ekmek lütfen.=빵 반 개 주세요.
-ilk|첫 번째, 처음|Bu benim ilk Türkçe dersim.=이게 제 첫 터키어 수업이에요.
 #가족과 사람 (aile ve insanlar)
 aile|가족|Ailem Busan'da yaşıyor.=우리 가족은 부산에 살아요.
 anne|엄마, 어머니|Annem öğretmen.=우리 엄마는 선생님이에요.
@@ -116,7 +115,6 @@ banyo|욕실, 화장실|Banyo nerede?=욕실이 어디예요?
 tuvalet|화장실|Tuvalet ikinci katta.=화장실은 2층에 있어요.
 kitap|책|Bu kitap çok ilginç.=이 책 정말 재미있어요.
 kalem|펜, 연필|Kalemin var mı?=펜 있어?
-defter|공책|Defterime yazıyorum.=공책에 쓰고 있어요.
 telefon|전화, 휴대폰|Telefonum nerede?=내 휴대폰 어디 있지?
 bilgisayar|컴퓨터|Bilgisayarda çalışıyorum.=컴퓨터로 일하고 있어요.
 anahtar|열쇠|Anahtarı unuttum.=열쇠를 깜빡했어요.
@@ -143,8 +141,6 @@ havalimanı|공항|Havalimanına taksiyle gittim.=공항에 택시로 갔어요.
 istasyon|역|Metro istasyonu nerede?=지하철역이 어디예요?
 sokak|거리, 골목|Bu sokak çok sessiz.=이 골목은 아주 조용해요.
 deniz|바다|Deniz çok mavi.=바다가 정말 파래요.
-köprü|다리|Köprüden deniz görünüyor.=다리에서 바다가 보여요.
-ada|섬|Adaya vapurla gidiyoruz.=섬에 배로 가요.
 köy|마을, 시골|Yazın köye gidiyoruz.=여름에 시골에 가요.
 burada|여기에(서)|Ben burada bekliyorum.=저는 여기서 기다릴게요.
 orada|거기에(서)|Otel orada.=호텔은 저기에 있어요.
@@ -196,13 +192,11 @@ güneş|해, 햇빛|Güneş çok sıcak.=햇볕이 아주 뜨거워요.
 yağmur|비|Yağmur yağıyor.=비가 와요.
 kar|눈 (내리는 눈)|Kar yağıyor!=눈이 와요!
 rüzgâr|바람|Bugün rüzgâr çok güçlü.=오늘은 바람이 아주 세요.
-bulut|구름|Gökyüzünde hiç bulut yok.=하늘에 구름이 하나도 없어요.
 sıcak|덥다, 뜨겁다|Bugün çok sıcak.=오늘 너무 더워요.
 soğuk|춥다, 차갑다|Su çok soğuk.=물이 아주 차가워요.
 ağaç|나무|Bahçede büyük bir ağaç var.=정원에 큰 나무가 있어요.
 çiçek|꽃|Bu çiçek çok güzel kokuyor.=이 꽃은 향기가 정말 좋아요.
 dağ|산|Dağda kar var.=산에 눈이 있어요.
-nehir|강|Nehir çok uzun.=그 강은 아주 길어요.
 gökyüzü|하늘|Gökyüzü masmavi.=하늘이 새파래요.
 ilkbahar|봄|İlkbaharda çiçekler açar.=봄에는 꽃이 피어요.
 yaz|여름|Yazın denize gidiyoruz.=여름에 바다에 가요.
@@ -248,19 +242,12 @@ el|손|Ellerini yıka.=손 씻어.
 kol|팔|Kolum ağrıyor.=팔이 아파요.
 ayak|발|Ayaklarım çok yorgun.=발이 너무 피곤해요.
 bacak|다리 (신체)|Bacağım ağrıyor.=다리가 아파요.
-karın|배 (신체)|Karnım ağrıyor.=배가 아파요.
-kalp|심장, 마음|Kalbim hızlı atıyor.=심장이 빨리 뛰어요.
 #동물 (hayvanlar)
 hayvan|동물|Hayvanları çok severim.=동물을 정말 좋아해요.
 kedi|고양이|İstanbul'da çok kedi var.=이스탄불에는 고양이가 정말 많아요.
 köpek|개|Köpek havlıyor.=개가 짖고 있어요.
 kuş|새|Kuşlar şarkı söylüyor.=새들이 노래해요.
 at|말 (동물)|At çok hızlı koşuyor.=말이 아주 빨리 달려요.
-inek|소|İnek süt verir.=소는 우유를 줘요.
-koyun|양|Köyde çok koyun var.=마을에 양이 많아요.
-ayı|곰|Ayı ormanda yaşar.=곰은 숲에 살아요.
-aslan|사자|Aslan çok güçlü.=사자는 아주 힘이 세요.
-fare|쥐|Kedi fareyi görüyor.=고양이가 쥐를 보고 있어요.
 martı|갈매기|Vapurda martılara simit veriyoruz.=배에서 갈매기에게 시미트를 줘요.
 #학교와 일 (okul ve iş)
 öğrenci|학생|Ben üniversite öğrencisiyim.=저는 대학생이에요.
@@ -268,13 +255,10 @@ martı|갈매기|Vapurda martılara simit veriyoruz.=배에서 갈매기에게 �
 doktor|의사|Doktora gitmen lazım.=너는 병원에 가야 해.
 iş|일, 직장|Bugün çok işim var.=오늘 할 일이 많아요.
 ders|수업, 과목|Türkçe dersi saat ikide.=터키어 수업은 2시예요.
-sınav|시험|Yarın sınavım var.=내일 시험이 있어요.
 soru|질문, 문제|Bir sorum var.=질문이 하나 있어요.
 cevap|대답, 답|Cevap doğru!=정답이에요!
-sınıf|교실, 반|Sınıfta yirmi öğrenci var.=교실에 학생이 20명 있어요.
 dil|언어, 혀|Kaç dil biliyorsun?=몇 개 언어를 할 줄 알아?
 kelime|단어|Her gün on kelime öğreniyorum.=매일 단어 10개를 배워요.
-cümle|문장|Bu cümleyi anlamadım.=이 문장을 이해 못 했어요.
 Türkçe|터키어|Türkçe öğreniyorum.=터키어를 배우고 있어요.
 Korece|한국어|Korece biliyor musun?=한국어 할 줄 알아?
 Türk|튀르키예 사람|Arkadaşım Türk.=제 친구는 튀르키예 사람이에요.
@@ -289,7 +273,6 @@ elbise|원피스, 옷|Bu elbise çok güzel.=이 원피스 정말 예뻐요.
 ayakkabı|신발|Yeni ayakkabı aldım.=새 신발을 샀어요.
 gömlek|셔츠|Beyaz gömlek istiyorum.=흰 셔츠를 사고 싶어요.
 pantolon|바지|Bu pantolon çok uzun.=이 바지 너무 길어요.
-kazak|스웨터|Kış için kazak lazım.=겨울에는 스웨터가 필요해요.
 beden|(옷) 사이즈|Hangi beden?=사이즈가 어떻게 되세요?
 kredi kartı|신용카드|Kredi kartı geçiyor mu?=신용카드 돼요?
 nakit|현금|Nakit ödeyeceğim.=현금으로 낼게요.
@@ -332,7 +315,5 @@ koşmak|달리다|Kedi hızlı koşuyor.=고양이가 빨리 달려요.
 binmek|(탈것을) 타다|Otobüse bindim.=버스를 탔어요.
 inmek|내리다|Gelecek durakta ineceğim.=다음 정류장에서 내릴게요.
 oynamak|놀다, (게임을) 하다|Çocuklar parkta oynuyor.=아이들이 공원에서 놀아요.
-yıkamak|씻다, 빨다|Elimi yıkadım.=손을 씻었어요.
 yaşamak|살다|Seul'de yaşıyorum.=저는 서울에 살아요.
-sevinmek|기뻐하다|Seni görünce çok sevindim.=널 봐서 정말 기뻐.
 `});

@@ -31,9 +31,12 @@ def load_start():
     s = open(os.path.join(ROOT, 'data', 'a1.js'), encoding='utf-8').read()
     return {tlow(re.sub('#\\d', '', l.split('|')[0])) for l in s.split('\n') if '|' in l and not l.startswith('#')}
 
+TARGET = {'A1-A2': 1200, 'B1-B2': 1500}
+
 def main():
     seen = load_start()
     review = ['# 토픽 버전 → 덩이 터키어 변환 검수 목록', '']
+    built = []
     for lid, name, nameKo, files in LEVELS:
         units = collections.OrderedDict(); entry = {}; skipped = []; merged = 0
         for f in files:
@@ -70,6 +73,27 @@ def main():
                 e = {'tr': h, 'ko': [ko], 'pairs': pairs[:2]}
                 entry[key] = e; seen.add(key)
                 units.setdefault(unit, []).append(e)
+        built.append([lid, name, nameKo, units, skipped, merged])
+    # 분량 맞추기: A1–A2 1200, B1–B2 1500
+    A, B = built[0], built[1]
+    cnt = lambda u: sum(len(v) for v in u.values())
+    need = TARGET['A1-A2'] - cnt(A[3])
+    if need > 0:
+        for u, ws in list(B[3].items()):
+            for e in list(ws):
+                if need <= 0: break
+                if ' ' not in e['tr'] and len(e['tr']) <= 10:
+                    ws.remove(e); A[3].setdefault(u, []).append(e); need -= 1
+            if need <= 0: break
+        B[3] = collections.OrderedDict((k, v) for k, v in B[3].items() if v)
+    for L in built:
+        extra = cnt(L[3]) - TARGET[L[0]]
+        if extra > 0:
+            allw = sorted([(len(e['tr'].split()), len(e['tr']), u, e) for u, ws in L[3].items() for e in ws], key=lambda x: (-x[0], -x[1]))
+            for _, _, u, e in allw[:extra]:
+                L[3][u].remove(e); L[4].append(f"{', '.join(e['ko'])} = {e['tr']}  (분량 조정)")
+            L[3] = collections.OrderedDict((k, v) for k, v in L[3].items() if v)
+    for lid, name, nameKo, units, skipped, merged in built:
         out = []
         for u, ws in units.items():
             n = -(-len(ws) // 50); size = -(-len(ws) // n)

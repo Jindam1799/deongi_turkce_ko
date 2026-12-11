@@ -99,6 +99,7 @@ iyi geçinmek|잘 지내다|bu aralar iyi misin?=요즘 잘 지내요?;arkadaşl
 ilkokul|초등학교|ilkokula başlamak=초등학교에 입학하다;ilkokul öğretmeni=초등학교 선생님
 ortaokul|중학교|ortaokula gitmek=중학교에 다니다;ortaokul arkadaşı=중학교 친구
 lise|고등학교|liseye gitmek=고등학교에 다니다;lisedeyken=고등학교 때
+sınıf|교실, 학년|sınıfa girmek=교실에 들어가다;sınıf geniş=교실이 넓다
 kütüphane|도서관|kütüphaneden kitap ödünç almak=도서관에서 책을 빌리다;kütüphanede ders çalışmak=도서관에서 공부하다
 okul bahçesi|운동장|sahada koşmak=운동장에서 뛰다;okul bahçesi=학교 운동장
 özel kurs|학원|İngilizce kursu=영어 학원;kursa gitmek=학원에 다니다
@@ -114,6 +115,7 @@ müzik|음악|müzik dinlemek=음악을 듣다;müzik dersi=음악 수업
 görsel sanatlar|미술|resim dersi=미술 시간;sanat galerisi=미술관
 beden eğitimi|체육|beden eğitimi dersi=체육 시간;spor salonu=체육관
 yabancı dil|외국어|yabancı dil öğrenmek=외국어를 배우다;yabancı dili iyi konuşmak=외국어를 잘하다
+defter|공책|deftere yazmak=공책에 쓰다;defteri açmak=공책을 펴다
 not defteri|노트|deftere yazmak=노트에 쓰다;not tutma=노트 필기
 kurşun kalem|연필|kurşun kalemle yazmak=연필로 쓰다;kalem açmak=연필을 깎다
 tükenmez kalem|볼펜|tükenmezle yazmak=볼펜으로 쓰다;tükenmez kalem ödünç almak=볼펜을 빌리다
@@ -121,8 +123,8 @@ silgi|지우개|silgiyle silmek=지우개로 지우다;silgi ödünç almak=지�
 cetvel|자|haydi, başlayalım=자, 시작합시다;cetvelle ölçmek=자로 재다
 makas|가위|makasla kesmek=가위로 자르다;taş kâğıt makas=가위바위보
 kalem kutusu|필통|kalem kutusunu açmak=필통을 열다;kalem kutusuna koymak=필통에 넣다
-sözlük|사전|sözlüğe bakmak=사전을 찾다;Korece sözlük=한국어 사전
 #학교와 공부 2 (okul ve ders)
+sözlük|사전|sözlüğe bakmak=사전을 찾다;Korece sözlük=한국어 사전
 kâğıt|종이|kâğıda yazmak=종이에 쓰다;bir yaprak kâğıt=종이 한 장
 yazı tahtası|칠판|tahtaya yazmak=칠판에 쓰다;tahtayı silmek=칠판을 지우다
 tebeşir|분필|tebeşirle yazmak=분필로 쓰다;beyaz tebeşir=하얀 분필
@@ -130,6 +132,7 @@ sıra|책상|masanın üstü=책상 위;masaya oturmak=책상에 앉다
 konferans|강의|ders dinlemek=강의를 듣다;çevrimiçi ders=온라인 강의
 ödev|과제|ödev teslim etmek=과제를 제출하다;çözülmesi gereken sorun=해결 과제
 ev ödevi|숙제|ödev yapmak=숙제를 하다;ödev vermek=숙제를 내다
+sınav|시험|sınava girmek=시험을 보다;sınavı geçmek=시험에 합격하다
 sınav kâğıdı|시험지|sınav kâğıtlarını dağıtmak=시험지를 나누어 주다;sınav kâğıdını teslim etmek=시험지를 내다
 doğru cevap|정답|doğru cevabı bilmek=정답을 맞히다;doğru cevabı yok=정답이 없다
 yanlış cevap|오답|yanlış cevabı seçmek=오답을 고르다;yanlış cevapları kontrol etmek=오답을 확인하다
@@ -237,6 +240,7 @@ bugünlerde|요즘|bugünlerde meşgulüm=요즘 바빠요;bugünlerin modası=�
 #날씨와 계절 (hava ve mevsimler)
 mevsim|계절|mevsimin değişmesi=계절이 바뀌다;sevdiğim mevsim=좋아하는 계절
 güneş ışığı|햇빛|güneş ışığı vurmak=햇빛이 비치다;güneşlenmek=햇빛을 쬐다
+bulut|구름|bulutlanmak=구름이 끼다;kara bulut=먹구름
 sis|안개|sis çökmek=안개가 끼다;yoğun sis=짙은 안개
 gökkuşağı|무지개|gökkuşağı çıkmak=무지개가 뜨다;gökkuşağı renkleri=무지개 색
 gök gürültüsü|천둥|gök gürlemek=천둥이 치다;gök gürültüsü sesi=천둥 소리
@@ -583,6 +587,7 @@ kaban|코트|palto giymek=코트를 입다;kış paltosu=겨울 코트
 ceket|재킷|ceketi omzuna almak=재킷을 걸치다;deri ceket=가죽 재킷
 mont|점퍼|mont giymek=점퍼를 입다;kalın mont=두꺼운 점퍼
 şişme mont|패딩|şişme mont giymek=패딩을 입다;uzun şişme mont=긴 패딩
+kazak|스웨터|kazak giymek=스웨터를 입다;kalın kazak=두꺼운 스웨터
 triko|니트|triko giymek=니트를 입다;sıcak triko=따뜻한 니트
 hırka|카디건|hırkayı üstüne almak=카디건을 걸치다;ince hırka=얇은 카디건
 kapüşonlu sweatshirt|후드티|kapüşonlu sweatshirt giymek=후드티를 입다;gri kapüşonlu sweatshirt=회색 후드티
@@ -626,12 +631,14 @@ el parmağı|손가락|parmakla göstermek=손가락으로 가리키다;parmağ�
 el tırnağı|손톱|tırnak kesmek=손톱을 깎다;tırnakları uzun=손톱이 길다
 göğüs|가슴|göğsü ağrımak=가슴이 아프다;kalbi hızlı çarpmak=가슴이 뛰다
 sırt|등|sırtı ağrımak=등이 아프다;sırtını yaslamak=등을 기대다
+karın|배|karnı ağrımak=배가 아프다;karnı tok=배가 부르다
 bel|허리|beli ağrımak=허리가 아프다;belini doğrultmak=허리를 펴다
 kalça|엉덩이|kalçası ağrımak=엉덩이가 아프다;kalçasını sallamak=엉덩이를 흔들다
 diz|무릎|diz çökmek=무릎을 꿇다;dizi ağrımak=무릎이 아프다
 ayak bileği|발목|ayak bileğini burkmak=발목을 삐다;ayak bileği şişmek=발목이 붓다
 ayak parmağı|발가락|ayak parmağını incitmek=발가락을 다치다;ayak parmaklarını oynatmak=발가락을 움직이다
 cilt|피부|cildi güzel=피부가 좋다;cildi kuru olmak=피부가 건조하다
+kalp|심장, 마음|kalp atması=심장이 뛰다;kalbi küt küt atmak=심장이 두근거리다
 mide|위|midesi ağrımak=위가 아프다;midesi hassas olmak=위가 약하다
 kan|피|kanamak=피가 나다;kan kaybetmek=피를 흘리다
 kemik|뼈|kemik kırılmak=뼈가 부러지다;kemikleri sağlam olmak=뼈가 튼튼하다
@@ -788,12 +795,17 @@ yavru kedi|새끼 고양이|kedi yavrusu beslemek=새끼 고양이를 키우다;
 tavşan|토끼|tavşan beslemek=토끼를 키우다;beyaz tavşan=하얀 토끼
 hamster|햄스터|hamster beslemek=햄스터를 키우다;hamster kafesi=햄스터 집
 kaplumbağa|거북이|kaplumbağa gibi yavaş=거북이처럼 느리다;deniz kaplumbağası=바다거북
+inek|소|inek beslemek=소를 키우다;ineğin ot yemesi=소가 풀을 먹다
 domuz|돼지|domuz eti=돼지 고기;kumbara=돼지 저금통
+koyun|양|koyun beslemek=양을 키우다;koyun yünü=양털
 keçi|염소|keçi sütü=염소 우유;keçi beslemek=염소를 키우다
 ördek|오리|ördeğin yüzmesi=오리가 헤엄치다;ördek eti=오리 고기
+fare|쥐|fare çıkması=쥐가 나오다;fare yakalamak=쥐를 잡다
 maymun|원숭이|maymunun muz yemesi=원숭이가 바나나를 먹다;maymun gibi=원숭이처럼
 fil|코끼리|fil hortumu=코끼리 코;file binmek=코끼리를 타다
+aslan|사자|aslan kükremesi=사자가 울다;korkunç aslan=무서운 사자
 kaplan|호랑이|kaplanın ortaya çıkması=호랑이가 나타나다;kaplan resmi=호랑이 그림
+ayı|곰|oyuncak ayı=곰 인형;ayının kış uykusuna yatması=곰이 겨울잠을 자다
 kurt|늑대|kurt uluması=늑대가 울다;kurt sürüsü=늑대 무리
 tilki|여우|tilki gibi kurnaz=여우 같은 사람;tilkinin saklanması=여우가 숨다
 geyik|사슴|geyiğin koşması=사슴이 뛰다;geyik boynuzu=사슴 뿔
@@ -812,10 +824,10 @@ ot|풀|ot yolmak=풀을 뽑다;çimenlik=풀밭
 yaprak|잎|yaprak düşmek=잎이 떨어지다;yeşil yaprak=초록색 잎
 kök|뿌리|kök salmak=뿌리를 내리다;ağaç kökü=나무 뿌리
 gövde|줄기|sapı uzun=줄기가 길다;çiçeğin sapı=꽃의 줄기
+#동물과 식물 2 (hayvan ve bitki)
 tohum|씨앗|tohum ekmek=씨앗을 심다;umut tohumu=희망의 씨앗
 çiçek yaprağı|꽃잎|çiçek yaprakları dökülmek=꽃잎이 떨어지다;gül yaprağı=장미 꽃잎
 gül|장미|bir dal gül=장미 한 송이;kırmızı gül=빨간 장미
-#동물과 식물 2 (hayvan ve bitki)
 lale|튤립|lale açmak=튤립이 피다;sarı lale=노란 튤립
 ayçiçeği|해바라기|ay çekirdeği=해바라기 씨;ayçiçeği tarlası=해바라기 밭
 kasımpatı|국화|kasımpatı açmak=국화가 피다;beyaz kasımpatı=하얀 국화
@@ -893,6 +905,7 @@ geri gitmek|돌아가다|eve dönmek=집에 돌아가다;memleketine dönmek=고
 ziyaret etmek|방문하다|arkadaş evini ziyaret etmek=친구 집을 방문하다;şirketi ziyaret etmek=회사를 방문하다
 yemek pişirmek|요리하다|akşam yemeği pişirmek=저녁을 요리하다;birlikte yemek yapmak=같이 요리하다
 hazırlamak|준비하다|seyahate hazırlanmak=여행을 준비하다;akşam yemeği hazırlamak=저녁을 준비하다
+yıkamak|씻다|ellerini yıkamak=손을 씻다;meyveyi yıkamak=과일을 씻다
 kesmek|자르다|saç kestirmek=머리를 자르다;kâğıt kesmek=종이를 자르다
 doğramak|썰다|soğan doğramak=양파를 썰다;et doğramak=고기를 썰다
 ızgara yapmak|굽다|ekmek pişirmek=빵을 굽다;et pişirmek=고기를 굽다
@@ -928,8 +941,8 @@ saç taramak|빗다|saç taramak=머리를 빗다;tarakla taramak=빗으로 빗�
 dinlenmek|쉬다|evde dinlenmek=집에서 쉬다;biraz dinlenmek=잠깐 쉬다
 egzersiz yapmak|운동하다|her gün spor yapmak=매일 운동하다;evde spor yapmak=집에서 운동하다
 tedavi etmek|치료하다|hastalığı tedavi etmek=병을 치료하다;diş tedavisi yapmak=이를 치료하다
-test etmek|검사하다|sağlık kontrolü yapmak=건강을 검사하다;çantayı kontrol etmek=가방을 검사하다
 #자주 쓰는 동사 3 (sık kullanılan fiiller)
+test etmek|검사하다|sağlık kontrolü yapmak=건강을 검사하다;çantayı kontrol etmek=가방을 검사하다
 muayene etmek|진찰하다|hastayı muayene etmek=환자를 진찰하다;doktorun muayene etmesi=의사가 진찰하다
 hastaneye yatmak|입원하다|hastaneye yatmak=병원에 입원하다;yatarak tedavi=입원 치료
 hastaneden çıkmak|퇴원하다|hastaneden taburcu olmak=병원에서 퇴원하다;yarın taburcu olmak=내일 퇴원하다
@@ -1173,4 +1186,57 @@ son olarak|마지막으로|son bir kez daha=마지막으로 한 번 더;son olar
 örneğin|예를 들어|örnek vererek açıklamak=예를 들어 설명하다;örneğin=예를 들면
 elbette|물론|elbette=물론이죠;tabii ki mümkün olmak=물론 가능하다
 aslında|사실|aslında bilmiyordum=사실은 몰랐어요;doğrusunu söylemek gerekirse=사실 말하면
+#사람·관계·성격 (insanlar, ilişkiler, kişilik)
+çekicilik|매력|çekici olmak=매력이 있다;çekici bulmak=매력을 느끼다
+affetmek|용서하다|arkadaşını affetmek=친구를 용서하다;af dilemek=용서를 빌다
+aldırmayın|신경 쓰지 마세요|beni dert etmeyin=저는 신경 쓰지 마세요;öyle sözlere aldırmayın=그런 말은 신경 쓰지 마세요
+tartışmak|다투다|arkadaşıyla tartışmak=친구와 다투다;küçük şeyler yüzünden tartışmak=사소한 일로 다투다
+aktif|적극적이다|aktif olarak katılmak=적극적으로 참여하다;istekli tutum=적극적인 태도
+damat|신랑|damadın girişi=신랑 입장;yakışıklı damat=멋진 신랑
+gelin|신부|gelinin girişi=신부 입장;güzel gelin=아름다운 신부
+balayı|신혼여행|balayına gitmek=신혼여행을 가다;balayı yeri=신혼여행지
+tören|식순|düğün programı=결혼식 식순;tören programına göre=식순에 따라
+övmek|칭찬하다|çalışanını övmek=부하를 칭찬하다;övgü almak=칭찬을 받다
+yetenek|재능, 능력|yetenekli olmak=재능이 있다;yeteneğini gönüllü sunmak=재능 기부
+sosyal|사교적이다|sosyal kişilik=사교적인 성격;girişken davranmak=사교적으로 행동하다
+nesil|세대|genç nesil=젊은 세대;kuşak farkı=세대 차이
+kendi|자신|kendine güvenmek=자신을 믿다;kendi hayali=자신의 꿈
+ciddi|진지하다|ciddi konuşma=진지한 대화;ciddi düşünmek=진지하게 생각하다
+birey|개인|kişisel bilgi=개인 정보;şahsen=개인적으로
+rakip|경쟁자|rakibi yenmek=경쟁자를 이기다;güçlü rakip=강력한 경쟁자
+yaşlanmak|나이가 들다|yaşlandıkça=나이가 들면서;yaşlı biri=나이가 든 사람
+şaka|장난|şakası ağır olmak=장난이 심하다;oyuncak=장난감
+kınamak|비난하다|başkasını kınamak=남을 비난하다;açıkça eleştirmek=공개적으로 비난하다
+özensiz|불성실하다|özensiz tutum=불성실한 태도;baştan savma çalışmak=불성실하게 일하다
+uslu|얌전하다|uslu çocuk=얌전한 아이;uslu uslu oturmak=얌전하게 앉다
+keskin|날카롭다|konuşması keskin=말투가 날카롭다;keskin soru=날카로운 질문
+alışkanlık|버릇|kötü huy=나쁜 버릇;huyunu düzeltmek=버릇을 고치다
+yalan|거짓말|yalan söylemek=거짓말을 하다;yalancı=거짓말쟁이
+rica|부탁|rica etmek=부탁을 하다;ricayı kabul etmek=부탁을 들어주다
+saygı|존경|saygı görmek=존경을 받다;saygı duyduğu kişi=존경하는 사람
+ret|거절|reddedilmek=거절을 당하다;ricayı geri çevirmek=부탁을 거절하다
+barışma|화해|arkadaşıyla barışmak=친구와 화해하다;barışmayı teklif etmek=화해를 청하다
+davet|초대|davet almak=초대를 받다;davetiye=초대장
+karşılama|환영|sıcak karşılanmak=환영을 받다;karşılama partisi=환영 파티
+övgü|칭찬|övgü almak=칭찬을 받다;övmek=칭찬하다
+şikâyet|불평|şikâyet etmek=불평을 하다;çok şikâyet etmek=불평이 많다
+uğurlama|배웅|uğurlamak=배웅을 하다;havalimanına kadar uğurlamak=공항까지 배웅하다
+#감정·심리 (duygular ve psikoloji)
+dilemek|바라다, 기원하다|mutluluk dilemek=행복을 바라다;başarı ummak=합격을 바라다
+duygulanma|감동|derinden etkilenmek=감동을 받다;duygulandırmak=감동을 주다
+zorlanmak|어려워하다|matematikte zorlanmak=수학을 어려워하다;öğretmenden çekinmek=선생님을 어려워하다
+beklenti|기대|beklentisi büyük=기대가 크다;heyecanla beklemek=기대가 되다
+meditasyon|명상|meditasyon yapmak=명상을 하다;sabah meditasyonu=아침 명상
+imrenmek|부럽다|arkadaşına imrenmek=친구가 부럽다;çok kıskandım=정말 부러워요
+üşenmek|귀찮다|her şeye üşenmek=모든 게 귀찮다;zahmetli iş=귀찮은 일
+titremek|떨리다|sesi titremek=목소리가 떨리다;elleri titremek=손이 떨리다
+teselli|위로|teselli sözü=위로의 말;büyük teselli olmak=큰 위로가 되다
+dilek|소원|dileği gerçekleşmek=소원을 이루다;ömür boyu dilek=평생소원
+arzu|소망|yeni yıl dileği=새해 소망;içten arzu=간절한 소망
+özgüven|자신감|özgüven kazanmak=자신감이 생기다;özgüvenini kaybetmek=자신감을 잃다
+zihin|정신|aklını başına toplamak=정신을 차리다;ruh sağlığı=정신 건강
+özlemek|그립다|memleketi özlemek=고향이 그립다;özlenen kişi=그리운 사람
+ferahlamak|홀가분하다|sınav bittiği için rahatlamak=시험이 끝나서 홀가분하다;rahatlamış gönül=홀가분한 마음
+karar|결심|karar vermek=결심을 하다;kesin karar=굳은 결심
+gerginlik|긴장|rahatlamak=긴장을 풀다;gerilmek=긴장이 되다
 `});

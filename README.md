@@ -6,7 +6,7 @@
 > 이 저장소는 무료 사이트 운영을 위해 공개되어 있을 뿐 오픈소스가 아닙니다. 코드·단어 자료·그림·음악을 허락 없이 복제하거나 앱·사이트로 재배포할 수 없습니다. 자세한 내용: [LICENSE](LICENSE)
 
 ## 구성 (v1.0)
-- **단어:** 첫걸음 319개 (`data/a1.js`), A1–A2 1,136개 (`data/a12.js`), B1–B2 1,576개 (`data/b12.js`) — A1–B2는 토픽 버전 단어를 `tools/convert_topik.py`로 뒤집어 만듦, 검수 목록 `tools/convert_review.md`
+- **단어:** 첫걸음 300개 (`data/a1.js`), A1–A2 1,200개 (`data/a12.js`), B1–B2 1,500개 (`data/b12.js`) — A1–B2는 토픽 버전 단어를 `tools/convert_topik.py`로 뒤집어 만듦, 검수 목록 `tools/convert_review.md`
 - **문법 게임:** 복수 -lar/-ler, 장소 -da/-de, 방향 -a/-e, 의문 mı/mi/mu/mü — 모음조화
 - **퀴즈·카드·복습·오늘의 퀴즈·지붕 고양이 미니게임**
 - 화면은 한국어만, 배경은 이스탄불
