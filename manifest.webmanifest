@@ -1,0 +1,38 @@
+{
+  "id": "./",
+  "name": "덩이 터키어: 이스탄불에서 배우는 터키어",
+  "short_name": "덩이 터키어",
+  "description": "한국 사람을 위한 터키어 단어·문법 게임 · A1 기초 단어, 모음조화·어미 게임, 지붕 고양이 · 무료",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf6e3",
+  "theme_color": "#fbf6e3",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": [
+    "education",
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
