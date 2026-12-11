@@ -12,7 +12,7 @@
 - 한 목소리만: python3 tools/make_audio.py emel
 - 필요한 것: 파이썬 3만 있으면 돼요 (추가 설치 없음).
 """
-import hashlib, json, os, sys, time, urllib.request, urllib.error
+import hashlib, json, os, socket, sys, time, urllib.request, urllib.error
 from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -43,18 +43,19 @@ def synth(key, region, voice, text):
                  'Content-Type': 'application/ssml+xml',
                  'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
                  'User-Agent': 'deongi-turkce'})
-    for attempt in range(5):
+    for attempt in range(8):
         try:
-            with urllib.request.urlopen(req, timeout=30) as r:
+            with urllib.request.urlopen(req, timeout=40) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 502, 503) and attempt < 4:
-                time.sleep(2 + attempt * 3); continue
+            if e.code in (429, 500, 502, 503, 504) and attempt < 7:
+                time.sleep(3 + attempt * 4); continue
             raise SystemExit(f'Azure 오류 {e.code}: {e.read()[:200]!r}  (키·지역을 확인해 주세요)')
-        except urllib.error.URLError:
-            if attempt < 4:
-                time.sleep(3); continue
-            raise
+        except (urllib.error.URLError, socket.timeout, TimeoutError, ConnectionError, OSError) as e:
+            # 인터넷이 잠깐 끊기거나 응답이 늦으면 잠시 쉬었다가 다시 시도해요
+            if attempt < 7:
+                print(f'  (연결 지연, 다시 시도 {attempt + 1}/7)'); time.sleep(3 + attempt * 4); continue
+            raise SystemExit('인터넷 연결이 계속 불안정해요. 잠시 뒤 같은 명령을 다시 실행하면 이어서 만들어요.')
 
 
 def main():
