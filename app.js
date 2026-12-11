@@ -2194,7 +2194,7 @@ $('bStache').onclick=()=>{S.stache=!S.stache;save();renderSettings();renderHome(
 $('bAuto').onclick=()=>{S.auto=!S.auto;save();renderSettings()};
 $('bSfx').onclick=()=>{S.sfx=S.sfx===false;save();renderSettings();if(S.sfx)BGM.sfx('ok')};
 $('bTest').onclick=()=>speak('Merhaba! Türkçe öğrenmeye hazır mısın?',true);
-$('voiceSel').onchange=e=>{S.voice=e.target.value;save();pickVoice();speak('안녕하세요. 반가워요!',true)};
+$('voiceSel').onchange=e=>{S.voice=e.target.value;save();pickVoice();speak('Merhaba! Türkçe öğrenmeye hazır mısın?',true)};
 $('rateChips').addEventListener('click',e=>{const b=e.target.closest('[data-rate]');if(!b)return;S.rate=+b.dataset.rate;save();renderSettings();speak('천천히 따라 읽어 보세요.',true)});
 $('nameSet').addEventListener('input',e=>{S.name=e.target.value.trim();S.named=true;save();renderHome();nameIntro=!!S.name});
 $('bSet').onclick=()=>{renderSettings();$('mSet').hidden=false};
@@ -2722,11 +2722,11 @@ function speakGT(text){
 // ---------- AI sesleri (önceden üretilmiş Azure mp3'leri): 선희 · 지민 · 인준 ----------
 // config.js → aiVoice adresi boşsa seçenekler görünmez. Dosya yapısı: {adres}/{ses}/{00-ff}.bin + .json ({metin:[başlangıç,uzunluk]})
 // Adreste /audio/ geçmeli: sw.js bu yolu atlar (Range isteği bozulmasın).
-const AZV=[['az:emel','에멜 (여)','Emel','k'],['az:ahmet','아흐메트 (남)','Ahmet','e']];
+const AZV=[['az:emel','에멜 (여)','Emel','k']];// 아흐메트(남): python3 tools/make_audio.py ahmet 로 만든 뒤 ['az:ahmet','아흐메트 (남)','Ahmet','e'] 추가
 const APPLE=IOSA||/Macintosh/.test(navigator.userAgent);
 const AZ=(()=>{const base=((window.SITE_CONFIG&&SITE_CONFIG.aiVoice)||'').replace(/\/$/,''),IX=new Map(),BL=new Map();let id=0,url='';
  // seçilen ses; seçilmemişse Apple cihazlarda Apple'ın Korece sesi (''), diğerlerinde 선희
- const cur=()=>!base?'':AZV.some(v=>v[0]===S.voice)?S.voice:APPLE&&!noKoVoice()?'':AZV[0][0],on=()=>!!cur();
+ const cur=()=>!base?'':AZV.some(v=>v[0]===S.voice)?S.voice:S.voice&&S.voice!==''&&!/^az:/.test(S.voice)?'':AZV[0][0],on=()=>!!cur();
  const hash=t=>{let x=2166136261;for(let i=0;i<t.length;i++)x=Math.imul(x^t.charCodeAt(i),16777619)>>>0;return((x^(x>>>8)^(x>>>16)^(x>>>24))&255).toString(16).padStart(2,'0')};
  const idx=p=>{if(!IX.has(p)){const q=fetch(p+'.json').then(r=>{if(!r.ok)throw 0;return r.json()});IX.set(p,q);q.catch(()=>IX.delete(p))}return IX.get(p)};
  async function load(v,t){const p=base+'/'+v.slice(3)+'/'+hash(t),key=p+'.bin?t='+encodeURIComponent(t);let c=null;
