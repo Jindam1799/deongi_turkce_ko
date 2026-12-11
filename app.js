@@ -2460,6 +2460,7 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['1.4','2026-12-11',{tr:['Ahmet sesi'],ko:['터키어 남자 목소리 「아흐메트」 추가: 설정 → 목소리에서 에멜(여)·아흐메트(남) 중에 고를 수 있어요 (단어와 예문 8,301개)']},18],
  ['1.3','2026-12-11',{tr:['Güncelleme'],ko:['지붕 고양이: 휴대폰을 세워서 할 때 결과 카드가 화면에 딱 맞게 (스크롤 없이 공유·나가기 버튼까지 보여요)']},17],
  ['1.2','2026-12-11',{tr:['Güncellemeler'],ko:['퀴즈 보기가 엉뚱하지 않게: 정답과 같은 종류, 비슷한 모양과 길이의 보기가 나와요','아슬르 선생님의 터키어 환영 편지','A1–A2 주제를 터키 TOPIK판처럼 23개로 정리','덩이맨 자판 글꼴을 터키어 글자에 맞게 (ç ğ ı İ ö ş ü)','터키어 AI 음성(에멜) 완성: 단어와 예문 8,301개','지붕 고양이(안드로이드): 검은 안내창 없음, 휴대폰을 세워 둬도 가로로 플레이, 살짝 눌러도 끝까지 점프, 지붕 끝 착지를 넉넉하게','점프 소리를 더 크게, 떨어질 때 "휘이잉 쿵" 소리 추가','업데이트 노트에 버전 번호(v16 같은) 표시']},16],
  ['1.1','2026-12-11',{tr:['A1–A2 ve B1–B2 kelimeleri'],ko:['새 단계: A1–A2 초급 1,200개, B1–B2 중급 1,500개 — 토픽 버전 단어를 터키어 학습용으로 정리 (같은 터키어는 하나로 합치고, 한국에만 있는 말은 뺌), 예문 포함','지금까지의 A1은 「첫걸음 · 여행 및 기초회화」 300개로 정리해 맨 앞에 있어요','덩이맨: 매일 터키어 단어 하나, 글자를 맞혀 풍선을 지켜요 (마지막 풍선에서 한국어 힌트)','문법은 아슬르 선생님이 준비 중이에요 (곧 공개)']}],
@@ -2734,7 +2735,7 @@ function speakGT(text){
 // ---------- AI sesleri (önceden üretilmiş Azure mp3'leri): 선희 · 지민 · 인준 ----------
 // config.js → aiVoice adresi boşsa seçenekler görünmez. Dosya yapısı: {adres}/{ses}/{00-ff}.bin + .json ({metin:[başlangıç,uzunluk]})
 // Adreste /audio/ geçmeli: sw.js bu yolu atlar (Range isteği bozulmasın).
-const AZV=[['az:emel','에멜 (여)','Emel','k']];// 아흐메트(남): python3 tools/make_audio.py ahmet 로 만든 뒤 ['az:ahmet','아흐메트 (남)','Ahmet','e'] 추가
+const AZV=[['az:emel','에멜 (여)','Emel','k'],['az:ahmet','아흐메트 (남)','Ahmet','e']];
 const APPLE=IOSA||/Macintosh/.test(navigator.userAgent);
 const AZ=(()=>{const base=((window.SITE_CONFIG&&SITE_CONFIG.aiVoice)||'').replace(/\/$/,''),IX=new Map(),BL=new Map();let id=0,url='';
  // seçilen ses; seçilmemişse Apple cihazlarda Apple'ın Korece sesi (''), diğerlerinde 선희
