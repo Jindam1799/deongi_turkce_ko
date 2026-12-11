@@ -1,5 +1,5 @@
 /* 덩어리숲 · çevrimdışı önbellek. Yeni sürüm yayınlarken VERSION'ı değiştirin. */
-const VERSION='deongi-kt-v15';
+const VERSION='deongi-kt-v16';
 const FILES=['./','index.html','app.js','icons.js','char.js','config.js','cloud.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','og-image.png','scenes.js','ads.js','fonts/deongi-title.woff','fonts/lora-italic.woff','sfx/flip.wav',
  'data/a1.js','data/a12.js','data/b12.js','data/daily.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});

@@ -2460,14 +2460,16 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
+ ['1.2','2026-12-11',{tr:['Güncellemeler'],ko:['퀴즈 보기가 엉뚱하지 않게: 정답과 같은 종류, 비슷한 모양과 길이의 보기가 나와요','아슬르 선생님의 터키어 환영 편지','A1–A2 주제를 터키 TOPIK판처럼 23개로 정리','덩이맨 자판 글꼴을 터키어 글자에 맞게 (ç ğ ı İ ö ş ü)','터키어 AI 음성(에멜) 완성: 단어와 예문 8,301개','지붕 고양이(안드로이드): 검은 안내창 없음, 휴대폰을 세워 둬도 가로로 플레이, 살짝 눌러도 끝까지 점프, 지붕 끝 착지를 넉넉하게','점프 소리를 더 크게, 떨어질 때 "휘이잉 쿵" 소리 추가','업데이트 노트에 버전 번호(v16 같은) 표시']},16],
  ['1.1','2026-12-11',{tr:['A1–A2 ve B1–B2 kelimeleri'],ko:['새 단계: A1–A2 초급 1,200개, B1–B2 중급 1,500개 — 토픽 버전 단어를 터키어 학습용으로 정리 (같은 터키어는 하나로 합치고, 한국에만 있는 말은 뺌), 예문 포함','지금까지의 A1은 「첫걸음 · 여행 및 기초회화」 300개로 정리해 맨 앞에 있어요','덩이맨: 매일 터키어 단어 하나, 글자를 맞혀 풍선을 지켜요 (마지막 풍선에서 한국어 힌트)','문법은 아슬르 선생님이 준비 중이에요 (곧 공개)']}],
- ['1.0','2026-12-11',{tr:['Deongi Türkçe: Koreliler için Türkçe öğrenme uygulaması'],ko:['덩이 터키어 첫 버전: 한국 사람을 위한 터키어 공부 앱','A1 기초 단어 319개, 15개 주제 (인사, 숫자, 가족, 음식, 집, 장소, 교통, 시간, 날씨, 색과 모습, 몸, 동물, 학교와 일, 쇼핑, 동사), 단어마다 예문','퀴즈, 카드, 복습, 오늘의 퀴즈, 지붕 고양이 미니게임','터키어 음성: Azure 에멜(여)·아흐메트(남)']}]
+ ['1.0','2026-12-11',{tr:['Deongi Türkçe: Koreliler için Türkçe öğrenme uygulaması'],ko:['덩이 터키어 첫 버전: 한국 사람을 위한 터키어 공부 앱','A1 기초 단어 319개, 15개 주제 (인사, 숫자, 가족, 음식, 집, 장소, 교통, 시간, 날씨, 색과 모습, 몸, 동물, 학교와 일, 쇼핑, 동사), 단어마다 예문','퀴즈, 카드, 복습, 오늘의 퀴즈, 지붕 고양이 미니게임','터키어 음성: Azure 에멜(여)']}]
 ];
+const BUILD=((document.querySelector('script[src*="app.js?v="]')||{}).src||'').replace(/.*v=(\d+).*/,'$1');
 function renderNotes(){// tarihe göre grupla; yalnızca en yeni gün açık, diğerleri kapalı
- const ko=S.lang==='ko',g=[];NOTES.forEach(([v,d,n])=>{let x=g.find(y=>y.d===d);if(!x)g.push(x={d,v:[],it:[]});x.v.push(v);x.it.push(...n[S.lang])});
- const day=(x,i)=>`<details class="nday"${i===0?' open':''}><summary><span>${x.d.replace(/-/g,'.')}</span><small>${x.it.length} ${ko?'개':'yenilik'}</small></summary><ul>${x.it.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`;
+ const ko=S.lang==='ko',g=[];NOTES.forEach(([v,d,n,b])=>{let x=g.find(y=>y.d===d);if(!x)g.push(x={d,v:[],it:[],b:0});x.v.push(v);if(b>x.b)x.b=b;x.it.push(...n[S.lang])});
+ const day=(x,i)=>`<details class="nday"${i===0?' open':''}><summary><span>${x.d.replace(/-/g,'.')}${x.b?` · v${x.b}`:''}</span><small>${x.it.length} ${ko?'개':'yenilik'}</small></summary><ul>${x.it.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`;
  const N=3,old=g.slice(N);
- $('notesBody').innerHTML=g.slice(0,N).map(day).join('')+(old.length?`<details class="nold"><summary>${ko?`이전 업데이트 보기 (${old.length}일)`:`Daha eski güncellemeler (${old.length} gün)`}</summary>${old.map((x)=>day(x,1)).join('')}</details>`:'')}
+ $('notesBody').innerHTML=(BUILD?`<p style="margin:0 0 8px;font-size:13px;opacity:.75;text-align:center">${ko?'지금 버전':'지금 버전'} v${NOTES[0][0]} · v${BUILD}</p>`:'')+g.slice(0,N).map(day).join('')+(old.length?`<details class="nold"><summary>${ko?`이전 업데이트 보기 (${old.length}일)`:`Daha eski güncellemeler (${old.length} gün)`}</summary>${old.map((x)=>day(x,1)).join('')}</details>`:'')}
 $('bNotesX').onclick=()=>{$('mNotes').hidden=true};
 $('mBook').addEventListener('click',e=>{if(e.target.id==='mBook')$('mBook').hidden=true});
 $('bNotes').onclick=()=>{renderNotes();$('mSet').hidden=true;$('mNotes').hidden=false;$('mNotes').querySelector('.box').scrollTop=0};
@@ -2985,7 +2987,7 @@ $('intro').addEventListener('click',closeIntro);
 document.addEventListener('keydown',e=>{if(!introDone){e.preventDefault();closeIntro()}},{capture:true});
 $('intro').focus();
 // lobi alt bilgisi: telif · sürüm · güncelleme tarihi (dokununca yenilikler)
-function renderFoot(){if(!NOTES.length)return;const tx=`© 2026 JINDAM LANGUAGE LAB (WONJU) · v${NOTES[0][0]} · ${NOTES[0][1].replace(/-/g,'.')}`;const f=$('hFoot');if(f)f.textContent=tx;const ic=document.querySelector('.icopy');if(ic)ic.textContent=tx}
+function renderFoot(){if(!NOTES.length)return;const tx=`© 2026 JINDAM LANGUAGE LAB (WONJU) · v${NOTES[0][0]}${BUILD?` (v${BUILD})`:''} · ${NOTES[0][1].replace(/-/g,'.')}`;const f=$('hFoot');if(f)f.textContent=tx;const ic=document.querySelector('.icopy');if(ic)ic.textContent=tx}
 renderFoot();$('hFoot').onclick=()=>$('bNotes').click();
 // kaydırma, yakınlaştırma ve kopyalama engeli (yazı alanları hariç)
 {const ed=el=>el&&el.closest&&el.closest('input,textarea,select,[contenteditable]');
