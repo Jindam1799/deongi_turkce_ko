@@ -193,7 +193,7 @@ function FLAME(on,cls){return `<svg class="${cls==null?'dfl':cls}" viewBox="0 0 
 function ringSVG(p,done,big,n,g){const r=big?40:9,c=big?48:12,w=big?9:3.2,C=2*Math.PI*r,vb=big?96:24,col=done?'#3f8a5a':'#f0a030';
  return `<svg${big?'':' class="dring"'} viewBox="0 0 ${vb} ${vb}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="#fff" stroke="#e1e9f3" stroke-width="${w}"/>`+
   (p>0?`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${(C*Math.min(1,p)).toFixed(2)} ${C.toFixed(2)}" transform="rotate(-90 ${c} ${c})"/>`:'')+
-  (big?`<text x="48" y="50" text-anchor="middle" font-family="Nunito,sans-serif" font-size="27" font-weight="900" fill="${done?'#3f8a5a':'#24467a'}">${n}</text><text x="48" y="68" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="#8a97ab">/ ${g}</text>`
+  (big?`<text x="48" y="50" text-anchor="middle" font-family="Nunito,sans-serif" font-size="27" font-weight="900" fill="${done?'#3f8a5a':'#0b5656'}">${n}</text><text x="48" y="68" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" font-weight="800" fill="#86a09b">/ ${g}</text>`
    :done?'<path d="M8 12.4l2.7 2.7L16 9.6" fill="none" stroke="#3f8a5a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>':'')+'</svg>'}
 function renderDayPill(){const b=$('dPill');if(!b)return;const n=todayN(),g=S.goal,done=n>=g;
  b.innerHTML=ringSVG(n/g,done)+`<span>${done?L2('Tamam','완료'):n+'/'+g}</span>`;
@@ -344,12 +344,12 @@ async function makeShareCard(kind){
  if(kind==='me')p=[`안녕! 나는 ${PN()}!`,`Merhaba! Ben ${PN()}!`];
  g.font=`900 84px ${F}`;const kw=g.measureText(p[0]).width;g.font=`800 40px ${F}`;const tw=S.lang==='ko'?0:g.measureText(p[1]).width;
  const bw=Math.min(W-120,Math.max(kw,tw)+110),bh=S.lang==='ko'?150:206,bx=(W-bw)/2,by=kind==='me'?110:150;
- g.fillStyle='rgba(31,79,143,.18)';rrect(g,bx,by+10,bw,bh,44);g.fill();
- g.fillStyle='#fffaf0';g.strokeStyle='#1f4f8f';g.lineWidth=7;rrect(g,bx,by,bw,bh,44);g.fill();g.stroke();
+ g.fillStyle='rgba(14,107,107,.18)';rrect(g,bx,by+10,bw,bh,44);g.fill();
+ g.fillStyle='#fffaf0';g.strokeStyle='#0e6b6b';g.lineWidth=7;rrect(g,bx,by,bw,bh,44);g.fill();g.stroke();
  g.beginPath();g.moveTo(W/2-30,by+bh-3);g.lineTo(W/2,by+bh+40);g.lineTo(W/2+30,by+bh-3);g.fill();g.beginPath();g.moveTo(W/2-30,by+bh+1);g.lineTo(W/2,by+bh+40);g.lineTo(W/2+30,by+bh+1);g.stroke();
  g.fillStyle='#fffaf0';g.fillRect(W/2-27,by+bh-8,54,9);
  g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#b33a2e';g.font=`900 84px ${F}`;g.fillText(p[0],W/2,by+112,bw-60);
- if(S.lang!=='ko'){g.fillStyle='#5b6b85';g.font=`800 40px ${F}`;g.fillText(p[1],W/2,by+170,bw-60)}
+ if(S.lang!=='ko'){g.fillStyle='#57706c';g.font=`800 40px ${F}`;g.fillText(p[1],W/2,by+170,bw-60)}
  // alt kart
  // sahnenin üstüne kayan yumuşak bir yaprak (ayrı yapıştırılmış kutu gibi durmasın)
  const px=56,py=ST-8,pw=W-112,ph=H-py-40;
@@ -358,25 +358,25 @@ async function makeShareCard(kind){
  g.fillStyle='#e2b75a';g.fillRect(0,ST,W,6);// düz üst kenar, ince altın çizgi
  const tile=async(x,y,w,h,val,lab,col,fl)=>{g.fillStyle='#fff';g.strokeStyle='#d8e2ef';g.lineWidth=3;rrect(g,x,y,w,h,30);g.fill();g.stroke();
   g.font=`900 ${val.length>6?50:62}px ${F}`;const vw=g.measureText(val).width,off=fl?24:0;g.fillStyle=col;g.fillText(val,x+w/2+off,y+h*.52,w-24-off*2);
-  g.fillStyle='#5b6b85';g.font=`800 29px ${F}`;g.fillText(lab,x+w/2,y+h*.8,w-20);
+  g.fillStyle='#57706c';g.font=`800 29px ${F}`;g.fillText(lab,x+w/2,y+h*.8,w-20);
   if(fl){try{const im=await svgImg(FLAME(fl>1,''),44,52);g.drawImage(im,x+w/2+off-Math.min(vw,w-72)/2-56,y+h*.52-48,44,52)}catch(e){}}};
  const d=new Date(),ds=`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
  const tw3=(pw-80-2*24)/3,col=i=>px+40+i*(tw3+24);
  if(kind==='me'){
   // tek satır: isim · seviye · büyüme aşaması
   {const t1=`${PN()} · Lv.${S.level}`,t2=` · ${growthName()}`;g.font=`900 60px ${F}`;const w1=g.measureText(t1).width;g.font=`800 36px ${F}`;const w2=g.measureText(t2).width;const sc=Math.min(1,(pw-80)/(w1+w2)),x0=W/2-(w1+w2)*sc/2;
-   g.save();g.translate(x0,py+108);g.scale(sc,sc);g.textAlign='left';g.fillStyle='#1f4f8f';g.font=`900 60px ${F}`;g.fillText(t1,0,0);g.fillStyle='#5b6b85';g.font=`800 36px ${F}`;g.fillText(t2,w1,0);g.restore();g.textAlign='center'}
-  const T=[[String(wordsLearned()),L2('kelime öğrendim','단어 익힘'),'#1f4f8f'],[String(S.act.length),L2('gün çalıştım','일 공부'),'#3f8a5a'],[fmtTime(S.tsec),L2('çalışma süresi','공부 시간'),'#6b3fa0'],
+   g.save();g.translate(x0,py+108);g.scale(sc,sc);g.textAlign='left';g.fillStyle='#0e6b6b';g.font=`900 60px ${F}`;g.fillText(t1,0,0);g.fillStyle='#57706c';g.font=`800 36px ${F}`;g.fillText(t2,w1,0);g.restore();g.textAlign='center'}
+  const T=[[String(wordsLearned()),L2('kelime öğrendim','단어 익힘'),'#0e6b6b'],[String(S.act.length),L2('gün çalıştım','일 공부'),'#3f8a5a'],[fmtTime(S.tsec),L2('çalışma süresi','공부 시간'),'#6b3fa0'],
    [String(S.days.length),L2('hedef günü','목표 달성일'),'#a4460f']];
   // 4 kutu (2×2): seviye başlıkta yazıyor, günün sorusu sayılmıyor
   const tw2=(pw-80-24)/2;for(let i=0;i<4;i++){const t=T[i];await tile(px+40+(i%2)*(tw2+24),py+150+Math.floor(i/2)*168,tw2,152,t[0],t[1],t[2],t[3])}
   g.fillStyle='#a9b3c2';g.font=`700 19px ${F}`;g.fillText(L2(`* ${fmtDay(S.since)}'den beri kayıtlı`,`* ${fmtDay(S.since)}부터 기록`),W/2,py+506,pw-80);
   }else{
-  g.fillStyle='#5b6b85';g.font=`800 34px ${F}`;g.fillText(L2('Bugün · ','오늘 · ')+ds,W/2,py+78);
+  g.fillStyle='#57706c';g.font=`800 34px ${F}`;g.fillText(L2('Bugün · ','오늘 · ')+ds,W/2,py+78);
   const sd=shareData||{a:0,b:0,cards:false};
-  g.fillStyle='#1f4f8f';g.font=`900 64px ${F}`;
+  g.fillStyle='#0e6b6b';g.font=`900 64px ${F}`;
   g.fillText(sd.cards?L2(`${sd.b} kartta ${sd.a} biliyorum`,`카드 ${sd.b}장 중 ${sd.a}장 알아요`):L2(`${sd.b} sorudan ${sd.a} doğru`,`${sd.b}문제 중 ${sd.a}개 정답`),W/2,py+158,pw-80);
-  const T=[[String(todayN()),L2('bugün çalıştım','오늘 공부'),'#1f4f8f'],[`${Math.min(todayN(),S.goal)}/${S.goal}`,L2('bugünkü hedef','오늘의 목표'),'#c4561a'],['Lv.'+S.level,PN(),'#3f8a5a']];
+  const T=[[String(todayN()),L2('bugün çalıştım','오늘 공부'),'#0e6b6b'],[`${Math.min(todayN(),S.goal)}/${S.goal}`,L2('bugünkü hedef','오늘의 목표'),'#c4561a'],['Lv.'+S.level,PN(),'#3f8a5a']];
   for(let i=0;i<3;i++){const t=T[i];await tile(col(i),py+190,tw3,156,t[0],t[1],t[2],t[3])}
  }
  // alt bant: solda Deongi yazısı, sağda QR — ikisi de bandın ortasına hizalı, QR modülleri tam piksel (kaymasın)
@@ -384,11 +384,11 @@ async function makeShareCard(kind){
  g.strokeStyle='#e8d9b4';g.lineWidth=3;g.setLineDash([10,9]);g.beginPath();g.moveTo(px+44,fT);g.lineTo(px+pw-44,fT);g.stroke();g.setLineDash([]);
  let qx=px+pw-48,qs=0;
  try{const Q=qrMatrix(CARD_URL);if(Q){const n=Q.length,u=Math.max(2,Math.floor((fH-22)/(n+2)));qs=u*(n+2);qx=Math.round(px+pw-48-qs);const qy=Math.round(fT+(fH-qs)/2);
-  g.fillStyle='#fff';g.strokeStyle='#1f4f8f';g.lineWidth=3;rrect(g,qx-5,qy-5,qs+10,qs+10,12);g.fill();g.stroke();
-  g.fillStyle='#1f2d4a';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(Q[r][k])g.fillRect(qx+u*(k+1),qy+u*(r+1),u,u)}}catch(e){}
+  g.fillStyle='#fff';g.strokeStyle='#0e6b6b';g.lineWidth=3;rrect(g,qx-5,qy-5,qs+10,qs+10,12);g.fill();g.stroke();
+  g.fillStyle='#1c3336';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(Q[r][k])g.fillRect(qx+u*(k+1),qy+u*(r+1),u,u)}}catch(e){}
  const lx=px+48,mw2=qx-lx-28,cy=fT+fH/2;g.textAlign='left';
- g.fillStyle='#1f4f8f';g.font=`900 50px "Deongi Title",${F}`;g.fillText('덩이',lx,cy-14);
- g.fillStyle='#5b6b85';g.font=`800 30px ${F}`;g.fillText('덩이 터키어 · 이스탄불에서 배우는 터키어',lx,cy+24,mw2);
+ g.fillStyle='#0e6b6b';g.font=`900 50px "Deongi Title",${F}`;g.fillText('덩이',lx,cy-14);
+ g.fillStyle='#57706c';g.font=`800 30px ${F}`;g.fillText('덩이 터키어 · 이스탄불에서 배우는 터키어',lx,cy+24,mw2);
  g.fillStyle='#a4460f';g.font=`800 24px ${F}`;g.fillText(L2('QR\'ı tara, sen de başla!','QR을 찍고 같이 시작해요!'),lx,cy+58,mw2);g.textAlign='center';
  return await new Promise(r=>c.toBlob(r,'image/png'))}
 let shBlob=null,shUrl='';
@@ -500,8 +500,8 @@ const CATS=(()=>{const NS='http://www.w3.org/2000/svg',COL=[['#f0a24a','#d9822f'
   <ellipse cx="0" cy="-8" rx="14" ry="7.5" fill="${c[0]}"/><path d="M-6 -14q2 3 0 6M0 -15q2 3 0 6" stroke="${c[1]}" stroke-width="1.6" fill="none" opacity=".7"/>
   <circle cx="13" cy="-16" r="7.2" fill="${c[0]}"/><path d="M8 -20L8.5 -28L13 -22ZM14 -22L19 -28L19 -19Z" fill="${c[0]}"/><path d="M9.5 -21.5L9.8 -25.5L12 -22.5Z" fill="#f4a7b4"/>
   <ellipse cx="16" cy="-13.5" rx="3.6" ry="2.6" fill="${c[2]}"/><circle cx="15.6" cy="-17.5" r="1.2" fill="#2b2420"/><path d="M19 -14.5l1 .6" stroke="#e07070" stroke-width="1.4"/></g>
-  <g class="czz" opacity="0" font-family="Nunito,sans-serif" font-weight="900" fill="#5b6b85"><text x="18" y="-28" font-size="9">z</text><text x="24" y="-36" font-size="11">Z</text></g>
-  <g class="cmeow" opacity="0"><rect x="-4" y="-52" width="40" height="17" rx="8" fill="#fffaf0" stroke="#1f4f8f" stroke-width="1.4"/><text x="16" y="-40" text-anchor="middle" font-size="10" font-weight="900" fill="#b33a2e" font-family="Noto Sans KR,sans-serif">야옹!</text></g>`;
+  <g class="czz" opacity="0" font-family="Nunito,sans-serif" font-weight="900" fill="#57706c"><text x="18" y="-28" font-size="9">z</text><text x="24" y="-36" font-size="11">Z</text></g>
+  <g class="cmeow" opacity="0"><rect x="-4" y="-52" width="40" height="17" rx="8" fill="#fffaf0" stroke="#0e6b6b" stroke-width="1.4"/><text x="16" y="-40" text-anchor="middle" font-size="10" font-weight="900" fill="#b33a2e" font-family="Noto Sans KR,sans-serif">야옹!</text></g>`;
  let list=[],raf=0,last=0,host=null,ov=null,masc=null;
  // Deongi'nin tepesi (kedi katmanı koordinatında)
  function deoTop(){try{const sv=masc&&masc.querySelector('svg');if(!sv||!ov)return null;const bb=sv.getBBox(),m=sv.getScreenCTM(),inv=ov.getScreenCTM().inverse();
@@ -585,7 +585,7 @@ function renderTab(t){const ko=S.lang==='ko';
    ${it('prog','📊',L2('İlerleme tablom','진도표'),L2('Seviyelere göre ilerleme','단계별 진도'))}
    ${it('book','📖',L2('Bitki ansiklopedisi','식물 도감'),L2("Deongi'nin büyüme yolu",'덩이의 성장 기록'))}
    ${it('msg','✉️',L2('Duyurular','공지'),L2('Yenilikler ve haberler','업데이트와 소식'))}
-   ${it('set','⚙️',L2('Ayarlar','설정'),L2('Ses, dil, hesap','소리, 언어, 계정'))}</div>`;
+   ${it('set','⚙️',L2('Ayarlar','설정'),'소리, 계정')}</div>`;
   $('tabMore').querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{const m=b.dataset.mo;
    const click=id=>{const x=$(id);if(x)x.click()};
    if(m==='hman')click('bHman');else if(m==='cat')crEnter();else if(m==='daily')click('bScroll');else if(m==='a0')openHangul();else if(m==='prog')click('bProg');else if(m==='book')click('bBook');else if(m==='msg')click('bMsg');else if(m==='set')click('bSet');
@@ -953,8 +953,8 @@ function syHouse(n,fresh,deo){const O='#5b4636',P=[
  `<rect x="53" y="68" width="22" height="18" fill="#9fd3ea" stroke="${O}" stroke-width="2"/><path d="M64 68v18M53 77h22" stroke="#fff" stroke-width="2"/><path d="M53 68h22" stroke="${O}" stroke-width="2"/>`,
  `<rect x="125" y="68" width="22" height="18" fill="#9fd3ea" stroke="${O}" stroke-width="2"/><path d="M136 68v18M125 77h22" stroke="#fff" stroke-width="2"/>`,
  `<path d="M24 62Q36 58 44 46L100 32L156 46Q164 58 176 62Q100 52 24 62Z" fill="#4a5873" stroke="${O}" stroke-width="2"/><path d="M40 52Q100 40 160 52" stroke="#6d7d9a" stroke-width="2" fill="none"/><path d="M34 57Q100 46 166 57" stroke="#6d7d9a" stroke-width="2" fill="none"/><path d="M92 32Q100 28 108 32" stroke="${O}" stroke-width="3" fill="none"/>`,
- `<rect x="128" y="30" width="11" height="16" fill="#c4704e" stroke="${O}" stroke-width="2"/><g fill="#e8453c" stroke="${O}" stroke-width="1"><path d="M30 98q-4-10 2-14q2 6 2 14z"/><path d="M170 98q4-10-2-14q-2 6-2 14z"/></g><path d="M32 98v-8M168 98v-8" stroke="#4f9a55" stroke-width="2"/><rect x="26" y="96" width="12" height="8" rx="1.5" fill="#3f6fa8" stroke="${O}" stroke-width="1.4"/><rect x="162" y="96" width="12" height="8" rx="1.5" fill="#3f6fa8" stroke="${O}" stroke-width="1.4"/>`,
- `<rect x="82" y="50" width="36" height="12" rx="3" fill="#fffaf0" stroke="#e2b75a" stroke-width="1.6"/><text x="100" y="59" text-anchor="middle" font-size="8.5" font-weight="900" fill="#1f4f8f" font-family="Noto Sans KR,sans-serif">덩이네 집</text><path d="M139 30V12" stroke="#ddd" stroke-width="1.6"/><path d="M139.5 12h16v10h-16z" fill="#e30a17"/><circle cx="145" cy="17" r="3" fill="#fff"/><circle cx="146" cy="17" r="2.4" fill="#e30a17"/>`
+ `<rect x="128" y="30" width="11" height="16" fill="#c4704e" stroke="${O}" stroke-width="2"/><g fill="#e8453c" stroke="${O}" stroke-width="1"><path d="M30 98q-4-10 2-14q2 6 2 14z"/><path d="M170 98q4-10-2-14q-2 6-2 14z"/></g><path d="M32 98v-8M168 98v-8" stroke="#4f9a55" stroke-width="2"/><rect x="26" y="96" width="12" height="8" rx="1.5" fill="#2a9690" stroke="${O}" stroke-width="1.4"/><rect x="162" y="96" width="12" height="8" rx="1.5" fill="#2a9690" stroke="${O}" stroke-width="1.4"/>`,
+ `<rect x="82" y="50" width="36" height="12" rx="3" fill="#fffaf0" stroke="#e2b75a" stroke-width="1.6"/><text x="100" y="59" text-anchor="middle" font-size="8.5" font-weight="900" fill="#0e6b6b" font-family="Noto Sans KR,sans-serif">덩이네 집</text><path d="M139 30V12" stroke="#ddd" stroke-width="1.6"/><path d="M139.5 12h16v10h-16z" fill="#e30a17"/><circle cx="145" cy="17" r="3" fill="#fff"/><circle cx="146" cy="17" r="2.4" fill="#e30a17"/>`
  ];
  const ghost=`<g fill="none" stroke="#c9bfae" stroke-width="1.4" stroke-dasharray="3 3"><rect x="34" y="98" width="132" height="10"/><rect x="42" y="60" width="116" height="38"/><path d="M24 62Q36 58 44 46L100 32L156 46Q164 58 176 62"/></g>`;
  const d=deo?`<g class="hdeo">${art().replace('<svg ','<svg x="70" y="50" width="60" height="62" ')}</g>`:'';
@@ -1334,7 +1334,7 @@ return{
 '펭귄':S(`<ellipse cx="60" cy="62" rx="38" ry="40" fill="#2f3a4c" stroke="${O}" stroke-width="3"/><path d="M60 40 Q36 30 32 58 Q30 92 60 98 Q90 92 88 58 Q84 30 60 40Z" fill="#fff"/>
  ${E(48,56)}${E(72,56)}<path d="M52 66 L68 66 L60 76Z" fill="#f29a32" stroke="${O}" stroke-width="2.4"/>${B(38,70)}${B(82,70)}`),
 '#food':S(`<path d="M34 30 Q40 20 36 12 M50 28 Q56 18 52 10" stroke="#c9b8a0" stroke-width="3" fill="none"/>
- <path d="M14 54 H106 Q104 96 60 100 Q16 96 14 54Z" fill="#3f6fa8" stroke="${O}" stroke-width="3"/><path d="M22 66 Q60 74 98 66" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
+ <path d="M14 54 H106 Q104 96 60 100 Q16 96 14 54Z" fill="#2a9690" stroke="${O}" stroke-width="3"/><path d="M22 66 Q60 74 98 66" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
  <path d="M18 54 Q22 38 40 40 Q48 30 62 36 Q76 30 86 40 Q102 38 102 54Z" fill="#fff8ea" stroke="${O}" stroke-width="3"/><circle cx="46" cy="46" r="6" fill="#f2c94c"/><path d="M62 44 l10 -4 l2 6Z" fill="#e8453c"/><path d="M78 44 q6 -6 10 0" stroke="#4f9a55" stroke-width="4" fill="none"/>
  <path d="M88 8 L70 52 M98 12 L76 54" stroke="#a8693a" stroke-width="4"/>`),
 '#fruit':S(`<path d="M60 34 Q58 18 66 10" stroke="#6b4423" stroke-width="4" fill="none"/><path d="M62 22 Q78 8 90 18 Q78 30 62 22Z" fill="#6cb86a" stroke="${O}" stroke-width="2.6"/>
@@ -1342,7 +1342,7 @@ return{
  <path d="M34 52 Q30 62 34 72" stroke="#fff" stroke-width="5" fill="none" opacity=".75"/>`),
 '#family':S(`<circle cx="38" cy="40" r="16" fill="#f1d0a8" stroke="${O}" stroke-width="3"/><path d="M22 38 Q24 18 40 20 Q54 22 54 38 Q46 28 22 38Z" fill="#4a2f1e"/>
  <circle cx="82" cy="40" r="16" fill="#f1d0a8" stroke="${O}" stroke-width="3"/><path d="M66 44 Q62 20 82 20 Q102 20 98 44 Q100 30 82 28 Q66 30 66 44Z" fill="#7a4a22"/>
- <path d="M16 104 Q16 62 38 62 Q60 62 60 104Z" fill="#3f6fa8" stroke="${O}" stroke-width="3"/><path d="M60 104 Q60 62 82 62 Q104 62 104 104Z" fill="#e8705a" stroke="${O}" stroke-width="3"/>
+ <path d="M16 104 Q16 62 38 62 Q60 62 60 104Z" fill="#2a9690" stroke="${O}" stroke-width="3"/><path d="M60 104 Q60 62 82 62 Q104 62 104 104Z" fill="#e8705a" stroke="${O}" stroke-width="3"/>
  <circle cx="60" cy="74" r="11" fill="#f1d0a8" stroke="${O}" stroke-width="3"/><path d="M46 106 Q46 88 60 88 Q74 88 74 106Z" fill="#f2c94c" stroke="${O}" stroke-width="3"/>
  <circle cx="33" cy="40" r="2.2" fill="#2b2420"/><circle cx="43" cy="40" r="2.2" fill="#2b2420"/><circle cx="77" cy="40" r="2.2" fill="#2b2420"/><circle cx="87" cy="40" r="2.2" fill="#2b2420"/><circle cx="56" cy="74" r="1.8" fill="#2b2420"/><circle cx="64" cy="74" r="1.8" fill="#2b2420"/>`),
 '#body':S(`<path d="M36 108 V64 Q36 56 42 56 Q48 56 48 64 V24 Q48 16 54 16 Q60 16 60 24 V54 V18 Q60 10 66 10 Q72 10 72 18 V54 V24 Q72 16 78 16 Q84 16 84 24 V58 V40 Q84 32 90 32 Q96 32 96 40 V76 Q96 98 82 108Z" fill="#f1d0a8" stroke="${O}" stroke-width="3"/>
@@ -1351,7 +1351,7 @@ return{
  <path d="M10 60 L60 16 L110 60" fill="none" stroke="#a8322e" stroke-width="7"/><rect x="50" y="70" width="20" height="34" rx="3" fill="#a8693a" stroke="${O}" stroke-width="3"/><circle cx="65" cy="88" r="2" fill="#f2c94c"/>
  <rect x="30" y="66" width="14" height="14" fill="#9fd3ea" stroke="${O}" stroke-width="2.6"/><rect x="76" y="66" width="14" height="14" fill="#9fd3ea" stroke="${O}" stroke-width="2.6"/>`),
 '#school':S(`<path d="M14 34 Q36 26 58 36 V100 Q36 90 14 98Z" fill="#fff" stroke="${O}" stroke-width="3"/><path d="M106 34 Q84 26 62 36 V100 Q84 90 106 98Z" fill="#fff" stroke="${O}" stroke-width="3"/>
- <path d="M10 40 V104 Q36 94 60 104 Q84 94 110 104 V40" fill="none" stroke="#3f6fa8" stroke-width="4"/><path d="M22 48 Q36 44 50 50 M22 60 Q36 56 50 62 M22 72 Q36 68 50 74 M70 50 Q84 44 98 48 M70 62 Q84 56 98 60" stroke="#9aa6b8" stroke-width="2.4" fill="none"/>
+ <path d="M10 40 V104 Q36 94 60 104 Q84 94 110 104 V40" fill="none" stroke="#2a9690" stroke-width="4"/><path d="M22 48 Q36 44 50 50 M22 60 Q36 56 50 62 M22 72 Q36 68 50 74 M70 50 Q84 44 98 48 M70 62 Q84 56 98 60" stroke="#9aa6b8" stroke-width="2.4" fill="none"/>
  <path d="M76 90 L100 16 L110 20 L86 94 L76 100Z" fill="#f2c94c" stroke="${O}" stroke-width="3"/><path d="M100 16 L110 20 L112 12 Q106 6 102 10Z" fill="#f29aaa" stroke="${O}" stroke-width="2.6"/>`),
 '#nature':S(`<circle cx="40" cy="40" r="16" fill="#f7c948" stroke="${O}" stroke-width="3"/><path d="M40 12 V18 M40 62 V68 M12 40 H18 M62 40 H68 M20 20 L24 24 M56 56 L60 60 M20 60 L24 56 M56 24 L60 20" stroke="#e8a62a" stroke-width="3.4"/>
  <path d="M44 68 Q42 50 60 50 Q66 36 84 42 Q100 40 102 56 Q114 60 108 72 H48 Q40 74 44 68Z" fill="#fff" stroke="${O}" stroke-width="3"/>
@@ -1407,7 +1407,7 @@ return{
 '작심삼일':S('sb',`<rect width="320" height="200" fill="#fff6e3"/>
  ${[0,1,2].map(i=>{const x=8+i*104;return`<g><rect x="${x}" y="8" width="96" height="184" rx="12" fill="${['#fffbe9','#f7f3ea','#ece8f6'][i]}" stroke="${O}" stroke-width="2.4"/><path d="M${x} 20 Q${x} 8 ${x+12} 8 H${x+84} Q${x+96} 8 ${x+96} 20 V36 H${x}Z" fill="#e8453c" stroke="${O}" stroke-width="2.4"/><circle cx="${x+24}" cy="8" r="3.4" fill="#fff" stroke="${O}" stroke-width="1.8"/><circle cx="${x+72}" cy="8" r="3.4" fill="#fff" stroke="${O}" stroke-width="1.8"/><text x="${x+48}" y="29" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="15" fill="#fff">${i+1}일</text></g>`}).join('')}
  ${star(20,52,.7)}${star(92,52,.55)}
- <g transform="translate(56 52)"><rect x="-26" y="-11" width="52" height="20" rx="6" fill="#3f6fa8" stroke="${O}" stroke-width="2"/><text x="0" y="4" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="12" fill="#fff">결심!</text></g>
+ <g transform="translate(56 52)"><rect x="-26" y="-11" width="52" height="20" rx="6" fill="#2a9690" stroke="${O}" stroke-width="2"/><text x="0" y="4" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="12" fill="#fff">결심!</text></g>
  ${D('sb',56,178,.95,'happy',`|<path d="M-26 -48 Q0 -56 26 -48 L26 -42 Q0 -50 -26 -42Z" fill="#e8453c" stroke="${O}" stroke-width="2"/><path d="M26 -46 l10 -4 l-2 8Z" fill="#e8453c" stroke="${O}" stroke-width="1.6"/><path d="M-26 -30 Q-40 -52 -36 -80" stroke="${O}" stroke-width="5"/><path d="M26 -30 Q40 -52 36 -80" stroke="${O}" stroke-width="5"/><g transform="translate(0 -84)"><rect x="-38" y="-3" width="76" height="6" rx="3" fill="#8a96a8" stroke="${O}" stroke-width="1.6"/><rect x="-47" y="-11" width="10" height="22" rx="3" fill="#4a5568" stroke="${O}" stroke-width="1.6"/><rect x="37" y="-11" width="10" height="22" rx="3" fill="#4a5568" stroke="${O}" stroke-width="1.6"/></g>`)}
 <path d="M176 70 q4 6 0 12 q-6 -2 -4 -8Z" fill="#7ac2f0" stroke="${O}" stroke-width="1.4"/>
  ${D('sb',160,178,.95,'tired',`|<g transform="translate(-30 -2)"><rect x="-12" y="-2.5" width="24" height="5" rx="2.5" fill="#8a96a8" stroke="${O}" stroke-width="1.4"/><rect x="-17" y="-8" width="7" height="16" rx="2.5" fill="#4a5568" stroke="${O}" stroke-width="1.4"/><rect x="10" y="-8" width="7" height="16" rx="2.5" fill="#4a5568" stroke="${O}" stroke-width="1.4"/></g><path d="M-26 -26 Q-34 -16 -32 -6" stroke="${O}" stroke-width="5"/><path d="M26 -26 Q34 -16 32 -6" stroke="${O}" stroke-width="5"/><path d="M-6 -13 q6 -3 12 0" stroke="#2b2018" stroke-width="2" fill="none"/>`)}
@@ -1418,7 +1418,7 @@ return{
 '동문서답':S('sc',`<defs><radialGradient id="__c" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffc27a"/><stop offset="1" stop-color="#e9883a"/></radialGradient></defs>
  <rect width="320" height="200" fill="#eef8ea"/><path d="M0 150 H320 V200 H0Z" fill="#d9c49a"/><path d="M0 150 H320" stroke="#b79d6c" stroke-width="2"/>
  ${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${i*44} 166 h26" stroke="#c9b283" stroke-width="2"/>`).join('')}
- ${bubble(10,10,128,58,78,82,`<g transform="translate(46 39)"><circle r="19" fill="#fff8ea" stroke="${O}" stroke-width="2.2"/>${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<circle cx="${(Math.sin(i*Math.PI/6)*14).toFixed(1)}" cy="${(-Math.cos(i*Math.PI/6)*14).toFixed(1)}" r="1.3" fill="${O}"/>`).join('')}<path d="M0 0 V-11 M0 0 L8 4" stroke="${O}" stroke-width="2.6"/><circle r="2" fill="#e8453c"/></g><text x="98" y="52" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="34" fill="#3f6fa8">?</text>`)}
+ ${bubble(10,10,128,58,78,82,`<g transform="translate(46 39)"><circle r="19" fill="#fff8ea" stroke="${O}" stroke-width="2.2"/>${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<circle cx="${(Math.sin(i*Math.PI/6)*14).toFixed(1)}" cy="${(-Math.cos(i*Math.PI/6)*14).toFixed(1)}" r="1.3" fill="${O}"/>`).join('')}<path d="M0 0 V-11 M0 0 L8 4" stroke="${O}" stroke-width="2.6"/><circle r="2" fill="#e8453c"/></g><text x="98" y="52" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="34" fill="#2a9690">?</text>`)}
  ${bubble(176,10,134,58,232,82,`<g transform="translate(212 40) rotate(-20)"><path d="M-18 6 Q-14 -16 10 -18 Q-4 -8 -2 10 Q-10 14 -18 6Z" fill="#ffd54a" stroke="${O}" stroke-width="2"/><path d="M8 -18 l6 -4" stroke="#6b4a1e" stroke-width="3"/></g><g transform="translate(252 40)"><path d="M-10 -10 L0 14 L10 -10Z" fill="#e8b27a" stroke="${O}" stroke-width="2"/><circle cy="-12" r="11" fill="#f9b6c8" stroke="${O}" stroke-width="2"/><circle cx="-4" cy="-16" r="2.2" fill="#fff" opacity=".8"/></g><text x="288" y="52" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="28" fill="#e8453c">!</text>`)}
  ${D('sc',82,178,1.15,'ask',`|<path d="M-26 -30 Q-36 -40 -30 -50" stroke="${O}" stroke-width="5"/><circle cx="-29" cy="-52" r="5" fill="#e2bd86" stroke="${O}" stroke-width="2"/><path d="M-4 -12 h8" stroke="#2b2018" stroke-width="2"/>`)}
  ${cat(238,178,1.15)}
@@ -1469,7 +1469,7 @@ return{
  <path d="M0 120 L40 70 L62 96 L96 40 L126 84 L150 58 L190 112 L220 64 L252 100 L286 52 L320 98 V200 H0Z" fill="#8fb4d6"/><path d="M0 140 L50 100 L84 124 L124 86 L164 128 L206 92 L250 130 L290 96 L320 120 V200 H0Z" fill="#6f9fc8"/>
  <path d="M90 46 l6 -6 l6 6 M216 70 l4 -6 l4 6 M280 58 l5 -6 l5 6" stroke="#fff" stroke-width="3" fill="none"/>
  <path d="M0 160 Q160 146 320 160 V200 H0Z" fill="url(#pbg)"/>
- <g transform="translate(222 170)"><ellipse cx="0" cy="6" rx="40" ry="6" fill="#000" opacity=".12"/><path d="M-36 -10 H36 L30 8 Q0 16 -30 8Z" fill="#fff" stroke="${O}" stroke-width="2.4"/><path d="M-36 -10 Q0 -22 36 -10" fill="#fff" stroke="${O}" stroke-width="2.4"/><path d="M-28 -12 Q0 -30 28 -12Z" fill="#fffdf6" stroke="${O}" stroke-width="2"/><path d="M-30 0 H30" stroke="#3f6fa8" stroke-width="3"/><path d="M-6 -30 q-4 -10 2 -18 M6 -30 q-4 -10 2 -18" stroke="#c3cad6" stroke-width="2.4" fill="none"/></g>
+ <g transform="translate(222 170)"><ellipse cx="0" cy="6" rx="40" ry="6" fill="#000" opacity=".12"/><path d="M-36 -10 H36 L30 8 Q0 16 -30 8Z" fill="#fff" stroke="${O}" stroke-width="2.4"/><path d="M-36 -10 Q0 -22 36 -10" fill="#fff" stroke="${O}" stroke-width="2.4"/><path d="M-28 -12 Q0 -30 28 -12Z" fill="#fffdf6" stroke="${O}" stroke-width="2"/><path d="M-30 0 H30" stroke="#2a9690" stroke-width="3"/><path d="M-6 -30 q-4 -10 2 -18 M6 -30 q-4 -10 2 -18" stroke="#c3cad6" stroke-width="2.4" fill="none"/></g>
  <g transform="translate(250 154) rotate(-70)"><rect x="-2" y="-34" width="4" height="44" rx="2" fill="#a8693a" stroke="${O}" stroke-width="1"/><rect x="5" y="-34" width="4" height="44" rx="2" fill="#a8693a" stroke="${O}" stroke-width="1"/></g>
  ${D('pb',120,182,1.15,'ask',`|<path d="M24 -26 Q44 -26 62 -30" stroke="${O}" stroke-width="5"/><circle cx="64" cy="-31" r="5" fill="#e2bd86" stroke="${O}" stroke-width="2"/><path d="M-5 -12 q5 5 10 0 Z" fill="#c0504a"/>`)}
  <g font-family="sans-serif" font-weight="900" fill="#c9653a"><text x="16" y="122" font-size="14">꼬르륵</text></g><path d="M40 130 q8 6 0 12 q8 6 0 12" stroke="#c9653a" stroke-width="2" fill="none"/>`).replace('<defs>','<defs><linearGradient id="pbk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a8"/><stop offset="1" stop-color="#fff3df"/></linearGradient><linearGradient id="pbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd36f"/><stop offset="1" stop-color="#6fae4a"/></linearGradient>'),
@@ -1498,7 +1498,7 @@ return{
  <g transform="translate(130 170) rotate(-24)">${D('pe',0,0,1.12,'happy',`|<path d="M-5 -12 q5 5 10 0Z" fill="#c0504a"/>`)}</g>
  <path d="M152 140 Q176 124 190 100" stroke="${O}" stroke-width="5" fill="none"/><circle cx="191" cy="98" r="5" fill="#e2bd86" stroke="${O}" stroke-width="2"/>
  <g transform="translate(196 74) rotate(30)"><rect x="-1.5" y="-26" width="3" height="40" fill="#a8693a"/><ellipse cy="-20" rx="9" ry="6" fill="#fff" stroke="${O}" stroke-width="1.8"/><ellipse cy="-8" rx="9" ry="6" fill="#f6b7c8" stroke="${O}" stroke-width="1.8"/><ellipse cy="4" rx="9" ry="6" fill="#a8d98a" stroke="${O}" stroke-width="1.8"/></g>
- <g font-family="sans-serif" font-weight="900" fill="#3f6fa8"><text x="224" y="96" font-size="14">♪</text><text x="238" y="80" font-size="18">♫</text></g>`)
+ <g font-family="sans-serif" font-weight="900" fill="#2a9690"><text x="224" y="96" font-size="14">♪</text><text x="238" y="80" font-size="18">♫</text></g>`)
 }})();
 // ---------- 문법 (Dilbilgisi) mini oyunları — Aslıhan Erdoğan'ın dilbilgisi notlarına göre; ilk 3 yapı ücretsiz ----------
 // token: '~' ile başlayan parça önceki kelimeye bitişik yazılır. Hedef ek (t) ders başına belirlenir.
@@ -1719,10 +1719,10 @@ async function crCard(m,n){const W=1080,H=1350,SH=1000,c=document.createElement(
  const py=SH-30;g.save();g.shadowColor='rgba(20,20,60,.35)';g.shadowBlur=30;g.fillStyle='#fffaf0';rrect(g,0,py,W,H-py+40,40);g.fill();g.restore();
  g.fillStyle='#e2b75a';g.fillRect(60,py+18,W-120,4);
  let qs=0,qx=W-60;try{const Q=qrMatrix(crLink());if(Q){const N=Q.length,u=Math.floor(270/(N+2));qs=u*(N+2);qx=W-70-qs;const qy=Math.round(py+(H-py-qs)/2+8);
-  g.fillStyle='#fff';g.strokeStyle='#1f4f8f';g.lineWidth=4;rrect(g,qx-6,qy-6,qs+12,qs+12,14);g.fill();g.stroke();g.fillStyle='#1f2d4a';for(let r=0;r<N;r++)for(let k=0;k<N;k++)if(Q[r][k])g.fillRect(qx+u*(k+1),qy+u*(r+1),u,u)}}catch(e){}
+  g.fillStyle='#fff';g.strokeStyle='#0e6b6b';g.lineWidth=4;rrect(g,qx-6,qy-6,qs+12,qs+12,14);g.fill();g.stroke();g.fillStyle='#1c3336';for(let r=0;r<N;r++)for(let k=0;k<N;k++)if(Q[r][k])g.fillRect(qx+u*(k+1),qy+u*(r+1),u,u)}}catch(e){}
  const lx=70,mw=qx-lx-40,cy=py+(H-py)/2+8;g.textAlign='left';
  g.fillStyle='#b33a2e';g.font=`900 60px ${F}`;g.fillText(crT('beat'),lx,cy-40,mw);
- g.fillStyle='#1f4f8f';g.font=`800 34px ${F}`;g.fillText(crT('sub'),lx,cy+16,mw);
+ g.fillStyle='#0e6b6b';g.font=`800 34px ${F}`;g.fillText(crT('sub'),lx,cy+16,mw);
  const C=window.SITE_CONFIG||{};g.fillStyle='#a4460f';g.font=`800 30px ${F}`;g.fillText(crT(C.playLive&&C.storeUrl?'qrStore':'qrWeb'),lx,cy+66,mw);
  return await new Promise(r=>c.toBlob(r,'image/png'))}
 async function crShareView(o){const ov=$('crOv');if(!ov)return;CR.ovLast=['share',o];
@@ -1819,7 +1819,7 @@ function crBuilding(g,r,X,H,s){const top=r.y,w=r.w,fy=top+14*s;
  if(D.tank&&w>200*s){const tx=X+w*.45;g.fillStyle='#d9dde6';crRoundRect(g,tx,top-26*s,22*s,20*s,4*s);g.fill();g.strokeStyle='#2b2018';g.lineWidth=1.6;g.stroke()}
  if(D.ant){const ax=X+w*.3;g.strokeStyle='#2b2018';g.lineWidth=1.4;g.beginPath();g.moveTo(ax,top-6*s);g.lineTo(ax,top-34*s);g.moveTo(ax-8*s,top-28*s);g.lineTo(ax+8*s,top-28*s);g.moveTo(ax-5*s,top-22*s);g.lineTo(ax+5*s,top-22*s);g.stroke()}
  if(D.line&&w>220*s){const l1=X+w*.12,l2=X+w*.6,ly=top-26*s;g.strokeStyle='#2b2018';g.lineWidth=1.2;g.beginPath();g.moveTo(l1,top-6*s);g.lineTo(l1,ly);g.moveTo(l2,top-6*s);g.lineTo(l2,ly);g.moveTo(l1,ly);g.quadraticCurveTo((l1+l2)/2,ly+8*s,l2,ly);g.stroke();
-  ['#e8453c','#f5c542','#3f6fa8','#fff'].forEach((c,i)=>{const px=l1+(l2-l1)*(.18+i*.2),py=ly+5*s;g.fillStyle=c;g.fillRect(px,py,9*s,11*s);g.strokeRect(px,py,9*s,11*s)})}
+  ['#e8453c','#f5c542','#2a9690','#fff'].forEach((c,i)=>{const px=l1+(l2-l1)*(.18+i*.2),py=ly+5*s;g.fillStyle=c;g.fillRect(px,py,9*s,11*s);g.strokeRect(px,py,9*s,11*s)})}
  if(r.dome&&w>200*s){g.fillStyle='#7fa8cf';g.beginPath();g.arc(X+w*.7,top-6*s,20*s,Math.PI,0);g.fill();g.strokeStyle='#2b2018';g.lineWidth=1.6;g.stroke();g.fillStyle='#ffd54a';g.fillRect(X+w*.7-1.5*s,top-34*s,3*s,8*s)}}
 function crTerrace(g,r,X,H,s){// yüksek çatı: ahşap teras / sundurma
  const rc=r.rev?(r.ok?'#4f9a5a':'#b8483a'):'#d9663a';g.fillStyle='#7a5238';g.strokeStyle='#2b2018';g.lineWidth=1.6;
@@ -1832,7 +1832,7 @@ function crTerrace(g,r,X,H,s){// yüksek çatı: ahşap teras / sundurma
 function crLabel(g,r,X,s){const t=r.lab,fs=Math.max(13,16*s);g.font=`800 ${fs}px "Nunito","Noto Sans KR",sans-serif`;const tw=g.measureText(t).width+22*s,cx=X+r.w/2,y=r.hi?r.y-40*s:r.y+40*s,h=fs+14*s;
  g.save();g.shadowColor='#0005';g.shadowOffsetY=3;g.fillStyle=r.rev?(r.ok?'#eaf7e3':'#fbe6e1'):'#fffaf0';g.strokeStyle='#2b2018';g.lineWidth=2;crRoundRect(g,cx-tw/2,y-h/2,tw,h,9*s);g.fill();g.restore();g.strokeStyle='#2b2018';g.lineWidth=2;crRoundRect(g,cx-tw/2,y-h/2,tw,h,9*s);g.stroke();
  if(r.hi){g.beginPath();g.moveTo(cx-tw/3,y+h/2);g.lineTo(cx-tw/3,r.y-12*s);g.moveTo(cx+tw/3,y+h/2);g.lineTo(cx+tw/3,r.y-12*s);g.stroke()}
- g.fillStyle='#1f2a44';g.textAlign='center';g.textBaseline='middle';g.fillText(t,cx,y+1)}
+ g.fillStyle='#1c3336';g.textAlign='center';g.textBaseline='middle';g.fillText(t,cx,y+1)}
 // Tarçın: yumuşak çizgili turuncu tekir (ince, renkli kontur + gölgelendirme)
 function crCat(g,x,y,s,c){const k=s*1.15,af=c.af||0,air=af>.5,ph=c.ph,sw=Math.sin(ph)*(1-af),bob=Math.abs(Math.cos(ph))*2.2*k*(1-af),st=(c.tilt||0)+(1-af)*Math.sin(ph*2)*.03,now=performance.now()/1000,u=Math.max(-1,Math.min(1,-(c.vy||0)/(CR.jv||1))),e=(u+1)/2,L=(gnd,ai)=>gnd*(1-af)+ai*af;
  const OL='#8a4a1e',F='#f4a052',F2='#e07f30',Dk='#c86a28',Wt='#fff6ea',lw=1.3*k;
@@ -1888,7 +1888,7 @@ function crDeongiAt(g,X,Y,s,txt,bal){const now=performance.now()/1000,OL='#6b4a2
  else if(!S.stache){g.strokeStyle=ink;g.lineWidth=2;g.stroke(SP.mo)}
  g.restore();
  if(txt){g.font=`800 ${Math.max(12,13.5*s)}px "Nunito","Noto Sans KR",sans-serif`;const tw=g.measureText(txt).width+18*s,by=-92*s+Math.sin(now*3)*1.5*s;let bo=10*s;const Wd=CR.W||800;if(X+bo-tw/2<8)bo=8-X+tw/2;if(X+bo+tw/2>Wd-8)bo=Wd-8-X-tw/2;g.fillStyle='#fffaf0';g.strokeStyle='#6b4a2a';g.lineWidth=1.4;crRoundRect(g,bo-tw/2,by-15*s,tw,28*s,12*s);g.fill();g.stroke();
-  g.beginPath();g.moveTo(4*s,by+13*s);g.lineTo(0,by+21*s);g.lineTo(10*s,by+13*s);g.fill();g.fillStyle='#1f2a44';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,bo,by)}
+  g.beginPath();g.moveTo(4*s,by+13*s);g.lineTo(0,by+21*s);g.lineTo(10*s,by+13*s);g.fill();g.fillStyle='#1c3336';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,bo,by)}
  g.restore()}
 function crMid(H,s){const TW=Math.round(900*s),c=document.createElement('canvas');c.width=TW;c.height=H;const x=c.getContext('2d'),base=H*.72;
  for(let i=0,hx=0;hx<TW;i++){const hw=(50+((i*53)%60))*s,hh=(40+((i*71)%70))*s;x.fillStyle=i%2?'#5a4a7e':'#634f85';x.fillRect(hx,base-hh,hw-3*s,H);x.fillStyle='#7a4a5e';x.beginPath();x.moveTo(hx-3*s,base-hh);x.lineTo(hx+hw/2,base-hh-14*s);x.lineTo(hx+hw,base-hh);x.fill();
@@ -2621,7 +2621,7 @@ const NM_INTRO=[["안녕! 내 이름은 {N}! 앞으로 잘 부탁해요!", "Merh
 let nameIntro=false,played=false,wTimer=[];
 // bir oyun bitince lobiye dönüşte: sulama + mutlu tepki + konuşma balonu
 const WATER=[["시원하다~ 고마워요!", "Oh, ferahladım! Teşekkürler!"], ["물 맛있어요! 꿀꺽꿀꺽", "Su çok lezzetli! Lık lık…"], ["{N} 쑥쑥 자라는 중!", "{N} hızla büyüyor!"], ["오늘도 수고했어요!", "Bugün de çok emek verdin!"], ["한 판 더 할까요?", "Bir el daha oynayalım mı?"], ["덕분에 힘이 나요!", "Senin sayende güçlendim!"], ["온몸이 반짝반짝해졌어요!", "Her yerim pırıl pırıl oldu!"], ["정답 하나하나가 다 양분이에요!", "Her doğru cevap bana besin oldu!"], ["와, 키가 조금 큰 것 같아요!", "Vay, sanki biraz uzadım!"], ["물이 신선하네요~ 더 줄 수 있나요?", "Su çok taze~ Biraz daha verir misin?"]];let wLast=-1;
-const WCAN='<svg viewBox="0 0 80 60" aria-hidden="true"><path d="M22 20h34a4 4 0 0 1 4 4v24a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V24a4 4 0 0 1 4-4z" fill="#6fb6e6" stroke="#245aa0" stroke-width="3"/><path d="M60 26c12 0 14 18 2 20" fill="none" stroke="#245aa0" stroke-width="4" stroke-linecap="round"/><path d="M19 30L4 14" stroke="#245aa0" stroke-width="7" stroke-linecap="round"/><path d="M19 30L4 14" stroke="#6fb6e6" stroke-width="3" stroke-linecap="round"/><ellipse cx="3" cy="13" rx="5" ry="3.4" transform="rotate(-45 3 13)" fill="#245aa0"/><path d="M26 28h24" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>';
+const WCAN='<svg viewBox="0 0 80 60" aria-hidden="true"><path d="M22 20h34a4 4 0 0 1 4 4v24a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6V24a4 4 0 0 1 4-4z" fill="#6fb6e6" stroke="#12807d" stroke-width="3"/><path d="M60 26c12 0 14 18 2 20" fill="none" stroke="#12807d" stroke-width="4" stroke-linecap="round"/><path d="M19 30L4 14" stroke="#12807d" stroke-width="7" stroke-linecap="round"/><path d="M19 30L4 14" stroke="#6fb6e6" stroke-width="3" stroke-linecap="round"/><ellipse cx="3" cy="13" rx="5" ry="3.4" transform="rotate(-45 3 13)" fill="#12807d"/><path d="M26 28h24" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>';
 function waterCheer(){
  const h=$('home'),m=$('mascot');if(!m||h.hidden||document.querySelector('.modal:not([hidden])')||!$('guide').hidden)return;
  const hab=m.parentElement,hr=hab.getBoundingClientRect(),mr=m.getBoundingClientRect();
@@ -2953,7 +2953,7 @@ let STR=null,stLang='tr';
 function stDeo(L,pet,route,branch,cx,base,w,cls){try{const h=w*210/180,a=art(L,pet,route,branch);
  return `<g class="deo ${cls||''}"><g class="deoin">${a.replace('<svg ',`<svg x="${cx-w/2}" y="${base-h}" width="${w}" height="${h}" overflow="visible" `)}</g></g>`}catch(e){return ''}}
 const stP=(w,x,pose,flip,s)=>s?DSC.person(w,x,644,s,pose,flip):DSC.person(w,x<500?Math.max(x,385):Math.min(x,615),644,1.18,pose,flip);
-const stPop=(x,y,txt,cls,col)=>`<g class="stpop ${cls}" transform="translate(${x} ${y})"><g class="stpopi"><path d="M-26 -22h52a10 10 0 0 1 10 10v16a10 10 0 0 1 -10 10h-18l-8 10 -8 -10h-18a10 10 0 0 1 -10 -10v-16a10 10 0 0 1 10 -10z" fill="#fff" stroke="${col||'#245aa0'}" stroke-width="3"/><text y="5" text-anchor="middle" font-size="22" font-weight="900" font-family="Nunito,'Noto Sans KR',sans-serif" fill="${col||'#245aa0'}">${txt}</text></g></g>`;
+const stPop=(x,y,txt,cls,col)=>`<g class="stpop ${cls}" transform="translate(${x} ${y})"><g class="stpopi"><path d="M-26 -22h52a10 10 0 0 1 10 10v16a10 10 0 0 1 -10 10h-18l-8 10 -8 -10h-18a10 10 0 0 1 -10 -10v-16a10 10 0 0 1 10 -10z" fill="#fff" stroke="${col||'#12807d'}" stroke-width="3"/><text y="5" text-anchor="middle" font-size="22" font-weight="900" font-family="Nunito,'Noto Sans KR',sans-serif" fill="${col||'#12807d'}">${txt}</text></g></g>`;
 const STSC=[
  ()=>({floor:'#8fbe6f',bg:DSC.koreaSVG(false,stDeo(1,'','','',500,652,170,'bob')),petals:1}),
  ()=>({floor:'#8fbe6f',bg:DSC.koreaSVG(true,`<g class="wind">${[160,250,330,420].map((y,i)=>`<path d="M-60 ${y}Q200 ${y-50} 420 ${y}T1060 ${y-20}" style="animation-delay:${i*.35}s"/>`).join('')}</g>`+stDeo(1,'','','',500,652,170,'blow')),petals:2}),
@@ -3113,7 +3113,7 @@ function hmOpen(){if(!window.NOUNS)return;hmNew();$('cheer').classList.remove('s
 const HMB=[[-62,-58],[-38,-82],[-13,-96],[13,-96],[38,-82],[62,-58]];
 let HMA=null;
 function hmSceneSVG(){
- const bal=HMB.map(([x,y],i)=>`<g class="hmbal" data-b="${i}" style="animation-delay:${(-i*.37).toFixed(2)}s"><path d="M${x} ${y+17}Q${x*.55} ${y*.45+12} 0 0" stroke="#4b5a72" stroke-width="1.3" fill="none"/><ellipse cx="${x}" cy="${y}" rx="15" ry="18" fill="${HM_COL[i]}" stroke="#1f2d4a" stroke-width="1.6"/><path d="M${x-3} ${y+17}l3 5 3-5z" fill="${HM_COL[i]}" stroke="#1f2d4a" stroke-width="1.2"/><ellipse cx="${x-5}" cy="${y-7}" rx="4" ry="6" fill="#fff" opacity=".5"/></g>`).join('');
+ const bal=HMB.map(([x,y],i)=>`<g class="hmbal" data-b="${i}" style="animation-delay:${(-i*.37).toFixed(2)}s"><path d="M${x} ${y+17}Q${x*.55} ${y*.45+12} 0 0" stroke="#4b5a72" stroke-width="1.3" fill="none"/><ellipse cx="${x}" cy="${y}" rx="15" ry="18" fill="${HM_COL[i]}" stroke="#1c3336" stroke-width="1.6"/><path d="M${x-3} ${y+17}l3 5 3-5z" fill="${HM_COL[i]}" stroke="#1c3336" stroke-width="1.2"/><ellipse cx="${x-5}" cy="${y-7}" rx="4" ry="6" fill="#fff" opacity=".5"/></g>`).join('');
  const deo=art(1,'','','').replace(/viewBox="[^"]*"/,'viewBox="58 116 66 82"').replace(/^<svg/,'<svg x="-36" y="38" width="72" height="90"');
  const ist=DSC.istSVG(sceneMode).trim().replace(/^<svg[^>]*>/,'<svg id="hmIst" x="-150" y="-40" width="600" height="420" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice">');
  const sweat=[[-30,62],[33,58],[-38,82],[40,80],[-24,46],[28,44]].map(([x,y],i)=>`<path class="hmsw" data-s="${i}" d="M${x} ${y}c-3 5 -5 8 -5 11a5 5 0 0 0 10 0c0 -3 -2 -6 -5 -11z" fill="#7cc8f2" stroke="#2f7fb8" stroke-width="1.2" style="animation-delay:${(i*.23).toFixed(2)}s"/>`).join('');
@@ -3249,7 +3249,7 @@ function hmCloseNow(){HMM.stop();HM=null;$('hmPop').hidden=true;show('home');ren
 // başka bir dünyaya geçiş: düğmeden açılan gökyüzü çemberi, dönen balon girdabı, başlık
 function hmPortal(x,y,title,mid,kind,fix){const app=document.querySelector('.app');if(!app||matchMedia('(prefers-reduced-motion: reduce)').matches){mid();return}
  const o=document.createElement('div');o.className='portal';o.style.setProperty('--px',x+'px');o.style.setProperty('--py',y+'px');
- let b='';for(let i=0;i<30;i++){const a=i*0.62,r=40+i*26,cx=Math.cos(a)*r,cy=Math.sin(a)*r,s=10+i*.9;b+=kind==='cat'?`<g transform="translate(${cx.toFixed(0)} ${cy.toFixed(0)}) rotate(${(a*57).toFixed(0)})" fill="${i%3?'#f0a24a':'#fff3c4'}" stroke="#1f2d4a" stroke-width="1.4"><ellipse cy="${s*.25}" rx="${s*.62}" ry="${s*.5}"/><circle cx="${-s*.55}" cy="${-s*.45}" r="${s*.24}"/><circle cx="${-s*.2}" cy="${-s*.75}" r="${s*.24}"/><circle cx="${s*.2}" cy="${-s*.75}" r="${s*.24}"/><circle cx="${s*.55}" cy="${-s*.45}" r="${s*.24}"/></g>`:`<g transform="translate(${cx.toFixed(0)} ${cy.toFixed(0)})"><path d="M0 ${s}v${s*1.4}" stroke="#ffffffaa" stroke-width="1.5"/><ellipse rx="${s*.82}" ry="${s}" fill="${HM_COL[i%6]}" stroke="#1f2d4a" stroke-width="1.5"/><ellipse cx="${-s*.3}" cy="${-s*.35}" rx="${s*.2}" ry="${s*.3}" fill="#fff" opacity=".55"/></g>`}
+ let b='';for(let i=0;i<30;i++){const a=i*0.62,r=40+i*26,cx=Math.cos(a)*r,cy=Math.sin(a)*r,s=10+i*.9;b+=kind==='cat'?`<g transform="translate(${cx.toFixed(0)} ${cy.toFixed(0)}) rotate(${(a*57).toFixed(0)})" fill="${i%3?'#f0a24a':'#fff3c4'}" stroke="#1c3336" stroke-width="1.4"><ellipse cy="${s*.25}" rx="${s*.62}" ry="${s*.5}"/><circle cx="${-s*.55}" cy="${-s*.45}" r="${s*.24}"/><circle cx="${-s*.2}" cy="${-s*.75}" r="${s*.24}"/><circle cx="${s*.2}" cy="${-s*.75}" r="${s*.24}"/><circle cx="${s*.55}" cy="${-s*.45}" r="${s*.24}"/></g>`:`<g transform="translate(${cx.toFixed(0)} ${cy.toFixed(0)})"><path d="M0 ${s}v${s*1.4}" stroke="#ffffffaa" stroke-width="1.5"/><ellipse rx="${s*.82}" ry="${s}" fill="${HM_COL[i%6]}" stroke="#1c3336" stroke-width="1.5"/><ellipse cx="${-s*.3}" cy="${-s*.35}" rx="${s*.2}" ry="${s*.3}" fill="#fff" opacity=".55"/></g>`}
  o.innerHTML=`<svg class="pswirl" viewBox="-900 -900 1800 1800">${b}</svg><div class="pring"></div>`;
  if(fix){o.style.position='fixed';o.style.zIndex='200';document.body.appendChild(o)}else app.appendChild(o);hmWhoosh();void o.offsetWidth;o.classList.add('in');
  setTimeout(()=>{mid();o.classList.add('out')},780);setTimeout(()=>o.remove(),1500)}
@@ -3266,7 +3266,7 @@ function hmClose(){const a=document.querySelector('.app');hmPortal(a?a.clientWid
 $('hmQuit').onclick=hmClose;
 // lobide Deongi'nin solunda balon düğmesi
 function renderHmBtn(){const b=$('bHman');if(!b)return;const on=!!(window.NOUNS&&window.NOUNS.length);b.hidden=!on;if(!on)return;
- b.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 22Q18 34 24 40M24 20v20M34 22Q30 34 24 40" stroke="#5b6b85" stroke-width="1.4" fill="none"/><ellipse cx="14" cy="14" rx="8" ry="10" fill="#e8554e" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="34" cy="14" rx="8" ry="10" fill="#4aa3df" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="24" cy="11" rx="8.5" ry="10.5" fill="#ffd54a" stroke="#1f2d4a" stroke-width="1.4"/><ellipse cx="21" cy="7" rx="2.2" ry="3.2" fill="#fff" opacity=".6"/><rect x="17" y="38" width="14" height="8" rx="3" fill="#fffaf0" stroke="#1f4f8f" stroke-width="1.5"/><text x="24" y="44.5" text-anchor="middle" font-size="6.5" font-weight="900" fill="#1f4f8f" font-family="Noto Sans KR,sans-serif">ㄱㅏ</text></svg>`+(hmDone()?`<span class="ck ${S.hm.win?'':'no'}">${S.hm.win?'✓':'✗'}</span>`:'<span class="ck new">?</span>');
+ b.innerHTML=`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 22Q18 34 24 40M24 20v20M34 22Q30 34 24 40" stroke="#57706c" stroke-width="1.4" fill="none"/><ellipse cx="14" cy="14" rx="8" ry="10" fill="#e8554e" stroke="#1c3336" stroke-width="1.4"/><ellipse cx="34" cy="14" rx="8" ry="10" fill="#4aa3df" stroke="#1c3336" stroke-width="1.4"/><ellipse cx="24" cy="11" rx="8.5" ry="10.5" fill="#ffd54a" stroke="#1c3336" stroke-width="1.4"/><ellipse cx="21" cy="7" rx="2.2" ry="3.2" fill="#fff" opacity=".6"/><rect x="17" y="38" width="14" height="8" rx="3" fill="#fffaf0" stroke="#0e6b6b" stroke-width="1.5"/><text x="24" y="44.5" text-anchor="middle" font-size="6.5" font-weight="900" fill="#0e6b6b" font-family="Noto Sans KR,sans-serif">ㄱㅏ</text></svg>`+(hmDone()?`<span class="ck ${S.hm.win?'':'no'}">${S.hm.win?'✓':'✗'}</span>`:'<span class="ck new">?</span>');
  b.setAttribute('aria-label',L2("Deongi'yi Kurtar",'덩이맨'));
  requestAnimationFrame(()=>{try{const m=$('mascot'),hab=m.parentElement,hr=hab.getBoundingClientRect(),mr=m.getBoundingClientRect();if(!mr.width||!hr.width)return;
   b.style.left=Math.max(6,mr.left-hr.left+mr.width/2-52-50)+'px';b.style.bottom=Math.max(64,cheerY()-78)+'px'}catch(e){}})}
