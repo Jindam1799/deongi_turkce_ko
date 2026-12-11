@@ -5,6 +5,8 @@
  * kakao: 카카오톡 ID · instagram: 인스타그램 아이디 (@ 없이)
  */
 window.SITE_CONFIG = {
+  // 사이트 주소 (공유 링크·QR)
+  siteUrl: 'https://jindam1799.github.io/deongi_turkce_ko/',
   owner: 'JINDAM LANGUAGE LAB (WONJU)',
   contact: '',
   kakao: 'wj5298',
