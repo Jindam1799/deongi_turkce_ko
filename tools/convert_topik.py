@@ -32,6 +32,8 @@ def load_start():
     return {tlow(re.sub('#\\d', '', l.split('|')[0])) for l in s.split('\n') if '|' in l and not l.startswith('#')}
 
 TARGET = {'A1-A2': 1200, 'B1-B2': 1500}
+# B1–B2에서 A1–A2로 옮긴 단어는 A1–A2의 같은 주제로 (터키판 A1–A2 주제 그대로)
+MOVE_TO = {'사람·관계·성격': '성격과 관계 (kişilik ve ilişkiler)', '감정·심리': '감정과 기분 (duygular)', '가정·일상생활': '쇼핑과 물건 (alışveriş ve eşyalar)', '건강·의료': '몸과 건강 (vücut ve sağlık)', '음식·요리': '음식과 요리 (yemek ve mutfak)', '쇼핑·소비': '쇼핑과 물건 (alışveriş ve eşyalar)', '교육·학교': '학교와 공부 (okul ve ders)', '직장·직업': '사람과 직업 (insan ve meslek)', '문화·예술·여가': '취미와 여가 (hobi ve boş zaman)', '환경·자연·날씨': '날씨와 계절 (hava ve mevsimler)', '교통·여행·장소': '교통과 위치 (ulaşım, konum ve yön)', '자주 쓰는 동사': '자주 쓰는 동사 (sık kullanılan fiiller)', '자주 쓰는 형용사': '자주 쓰는 형용사 (sık kullanılan sıfatlar)', '부사·접속 표현': '부사, 접속사와 표현 (zarflar, bağlaçlar ve ifadeler)'}
 
 def main():
     seen = load_start()
@@ -44,7 +46,7 @@ def main():
             for l in open(os.path.join(SRC, 'data', f + '.js'), encoding='utf-8').read().split('\n'):
                 if l.startswith('#'):
                     unit = l[1:].strip(); continue
-                if '|' not in l or l.startswith('(window'):
+                if '|' not in l or l.startswith('(window') or l.lstrip().startswith(('/*', '*')):
                     continue
                 p = l.split('|')
                 ko = re.sub('#\\d', '', p[0]).strip(); gl = p[1].strip(); ps = p[2] if len(p) > 2 else ''
@@ -83,7 +85,7 @@ def main():
             for e in list(ws):
                 if need <= 0: break
                 if ' ' not in e['tr'] and len(e['tr']) <= 10:
-                    ws.remove(e); A[3].setdefault(u, []).append(e); need -= 1
+                    ws.remove(e); A[3].setdefault(MOVE_TO.get(u.split(' (')[0].rstrip(' 0123456789'), u), []).append(e); need -= 1
             if need <= 0: break
         B[3] = collections.OrderedDict((k, v) for k, v in B[3].items() if v)
     for L in built:
@@ -96,7 +98,7 @@ def main():
     for lid, name, nameKo, units, skipped, merged in built:
         out = []
         for u, ws in units.items():
-            n = -(-len(ws) // 50); size = -(-len(ws) // n)
+            n = 1 if lid == 'A1-A2' else -(-len(ws) // 50); size = -(-len(ws) // n)
             for i in range(n):
                 part = ws[i * size:(i + 1) * size]
                 if not part: continue

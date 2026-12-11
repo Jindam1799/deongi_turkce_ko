@@ -295,7 +295,7 @@
 - 잘 자요 = iyi geceler  (앞 단계에 있음: iyi geceler)
 - 다음에 = sonra, bir dahaki sefere  (앞 단계에 있음: sonra)
 
-## B1–B2: 단어 1500개 · 같은 터키어 합침 81건 · 뺀 것 159개
+## B1–B2: 단어 1500개 · 같은 터키어 합침 81건 · 뺀 것 158개
 
 ### 뺀 단어
 
@@ -457,4 +457,3 @@
 - 잊지 못할 경험을 하다 = unutulmaz bir deneyim yaşamak  (분량 조정)
 - 말실수하다 = ağzından yanlış söz kaçırmak  (분량 조정)
 - 앞으로 주의하겠습니다 = bundan sonra dikkat edeceğim  (분량 조정)
-- 의성어와 의태어 = yansıma ve tasvir sözcükleri  (분량 조정)

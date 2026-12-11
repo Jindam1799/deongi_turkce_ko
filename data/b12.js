@@ -117,8 +117,8 @@ rahatın tadını çıkarmak|여유를 즐기다|tatilde keyfini çıkarmak=휴�
 dilek tutmak|소원을 빌다|dolunayda dilek tutmak=보름달에 소원을 빌다;dileği gerçekleşmek=소원이 이루어지다
 gergin olmak|긴장되다|mülakattan önce gerilmek=면접 전에 긴장되다;çok gerginim=너무 긴장돼요
 gurur ve tatmin duymak|뿌듯하다|işi bitirdiği için gurur duymak=일을 끝내서 뿌듯하다;gururlu yürek=뿌듯한 마음
-duygu ve düşünceler|소감|duygularını anlatmak=소감을 말하다;ödül kabul konuşması=수상 소감
 #감정·심리 2 (duygular ve psikoloji)
+duygu ve düşünceler|소감|duygularını anlatmak=소감을 말하다;ödül kabul konuşması=수상 소감
 heyecanla beklenmek|기대되다|yarını heyecanla beklemek=내일이 기대되다;sonucu merak etmek=결과가 기대되다
 yazık olmak|아쉽다|ayrıldığı için üzgün=헤어져서 아쉽다;eksik kalan yön, üzücü taraf=아쉬운 점
 tatmin edici olmak|만족스럽다|sonucu tatmin edici=결과가 만족스럽다;memnun edici hizmet=만족스러운 서비스
@@ -147,7 +147,6 @@ ne yapacağını bilememek|몸 둘 바를 모르다|övgüden mahcup=칭찬을 �
 endişeye kapılmak|걱정이 앞서다|yeni bir işe başlarken endişeye kapılmak=새 일을 시작하니 걱정이 앞서다;heyecandan çok endişe duymak=기대보다 걱정이 앞서다
 yük gibi gelmek|부담스럽다|beklentilerin baskı yapması=기대가 부담스럽다;sorumluluk ağır gelmek=책임이 부담스럽다
 hayal kırıklığı|실망|hayal kırıklığına uğramak=실망을 하다;hayal kırıklığı yaratmak=실망을 주다
-afallamak|당황하다|sorudan afallamak=질문에 당황하다;şaşkın ifade=당황한 표정
 duygusal|감정적|duygusal davranmak=감정적으로 대하다;duygusal tepki=감정적인 반응
 ilgisizlik|무관심|siyasete ilgisiz olmak=정치에 무관심하다;ilgisiz tavır=무관심한 태도
 mutsuzluk|불행|talihsizlik yaşamak=불행을 겪다;kötünün iyisi=불행 중 다행
@@ -504,6 +503,7 @@ eğitmek|교육하다|çocukları eğitmek=아이들을 교육하다;çalışanl
 elektronik sözlük|전자사전|elektronik sözlüğe bakmak=전자사전을 찾다;elektronik sözlük almak=전자사전을 사다
 zıt anlamlı kelime|반대말|zıt anlamlısını bulmak=반대말을 찾다;büyük kelimesinin zıttı=크다의 반대말
 ilerleme kaydedememek|실력이 늘지 않다|ne kadar çalışsa da gelişememek=아무리 공부해도 실력이 늘지 않다;yerinde saymak=제자리걸음
+yansıma ve tasvir sözcükleri|의성어와 의태어|yansıma sözcükler çok=의성어가 많다;tasvir sözcükleri öğrenmek=의태어를 배우다
 şive|사투리|yöresel şive=지역 사투리;şiveyle konuşmak=사투리를 쓰다
 metin|본문|metni okumak=본문을 읽다;metnin içeriği=본문 내용
 devamsızlık yapmak|결석하다|derse gelmemek=수업에 결석하다;hastalandığı için devamsızlık yapmak=아파서 결석하다
