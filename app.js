@@ -124,8 +124,8 @@ ko:{sub:'터키어 공부 · A1–B2 · 이스탄불',a2hsT:'📲 홈 화면에 
  tapFlip:'눌러서 뒤집기',tapBack:'다시 누르면 앞면',cardHint:'카드를 누른 채로 밀어요',
  kNoBtn:'↺ 몰라요',kYesBtn:'✓ 알아요',knownN:n=>`✓ ${n}`,
  welTitle:'덩이의 세계에 어서 오세요!',storyBtn:'덩이 이야기 다시 보기',
- letter:'터키어를 배우는 여러분, 이스탄불의 골목에서 튀르키예 친구와 마음껏 이야기하는 날을 응원해요! Kolay gelsin!',
- sig:'— 한국 친구 원주',
+ letter:'Merhaba sevgili Koreli arkadaşlarım! Türkçe öğrenmeye başladığınız için çok mutluyum. Her gün biraz çalışın; yakında İstanbul sokaklarında Türkçe konuşacaksınız. Kolay gelsin!',
+ sig:'— Türk arkadaşınız Aslı (아슬르)',
  thanksPre:'만든 사람들',roleMake:'게임 제작 및 기획',roleCheck:'단어 자료 · 검수 및 교정',thanksPost:'도와준 아슬르에게 정말 고마워요! 💚',
  how1:'터키어 단어를 보고 네 개의 보기에서 한국어 뜻을 골라요.',how2:'맞히면 예문 보너스에 도전해요. 카드 뒤집기로도 공부할 수 있어요.',how3:'맞힐 때마다 양분이 쌓여 식물 친구가 자라요.',
  namePh:'식물 친구 이름 (선택)',nmTitle:'식물 친구 이름 짓기',nmSub:'언제든지 다시 바꿀 수 있어요. 비워 두면 「덩이」가 돼요.',nmSave:'저장',nmCancel:'취소',nmHint:'눌러서 이름 짓기!',nmEdit:'이름 바꾸기',chromeTxt:'앱 안의 브라우저에서는 음성이 안 나올 수 있어요. Chrome에서 여는 게 좋아요.',openChrome:'Chrome에서 열기',copy:'복사',copied:'복사됨 ✓',
@@ -3007,7 +3007,7 @@ function dqPick(key,list,g){const n=list.length,cyc=Math.floor(g/n),perm=seededS
 function dqBuild(d){const D=window.DAILY;if(!D)return[];
  // günün konusu tarihe göre rastgele; her konu kendi havuzunda tekrar etmeden döner
  // atasözü/deyim çıkarıldı: yalnızca Kore–Türkiye tarih, sanat, kültür, kişiler, toplum
- const cats=['kr','trkr','hist','art','ppl','soc'].filter(c=>D[c]&&D[c].length),cat=cats[Math.floor(rng32(d*2654435761>>>0)()*cats.length)],key={kr:3,trkr:4,hist:5,art:6,ppl:7,soc:8}[cat],pool=D[cat];
+ const cats=['trkr','hist','art','ppl','soc'].filter(c=>D[c]&&D[c].length),cat=cats[Math.floor(rng32(d*2654435761>>>0)()*cats.length)],key={kr:3,trkr:4,hist:5,art:6,ppl:7,soc:8}[cat],pool=D[cat];
  let g=0;for(let k=20788;k<d;k++)if(cats[Math.floor(rng32(k*2654435761>>>0)()*cats.length)]===cat)g++;// 2026-12-01'den beri bu konunun kaçıncı günü
  const q={cat,p:dqPick(key,pool,g)},s0=d*31;
  if(cat==='prov')q.opts=seededShuf(q.p.o,s0).map(o=>({lab:o,ok:o===q.p.a,ko:1}));
