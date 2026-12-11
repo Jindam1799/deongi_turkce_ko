@@ -1518,41 +1518,10 @@ const TRF={
  dat:w=>(trEndV(w)?'y':'')+(trBack(w)?'a':'e'),
  q:w=>'m'+trI4(w)};
 const GR_J=w=>trBack(w);
+// 문법 내용은 아슬르 선생님이 채워 주실 예정 (형식: 아래 주석의 예시 참고 · 엔진: grQ/TRF)
 const GRAM=[
- {id:'g1',no:1,ic:'🧩',ko:'-lar / -ler',f:'pl',sub:{ko:'복수: ~들'},
-  ex:{ko:'명사 뒤에 붙어 <b>여러 개</b>를 나타내요(~들). 단어의 <b>마지막 모음</b>이 <b>a ı o u</b>면 <b>-lar</b>, <b>e i ö ü</b>면 <b>-ler</b>를 붙여요. 이렇게 앞 모음에 맞춰 어미 모양이 바뀌는 걸 <b>모음조화</b>라고 해요.'},
-  rule:[['a ı o u','-lar'],['e i ö ü','-ler']],
-  eg:[['Kitaplar masada.','책들은 책상 위에 있어요.'],['Kediler bahçede.','고양이들이 정원에 있어요.']],
-  tip:{ko:'숫자 뒤에는 복수를 쓰지 않아요. <b>iki kitap</b> = 책 두 권 (iki kitaplar ✗)'},
-  sp:['lar','ler'],T:['lar','ler'],
-  spN:[['ev','집'],['kitap','책'],['kedi','고양이'],['okul','학교'],['çiçek','꽃'],['araba','자동차'],['göz','눈'],['gün','날'],['kız','여자아이'],['adam','남자'],['kalem','펜'],['telefon','휴대폰'],['öğretmen','선생님'],['otobüs','버스'],['kapı','문'],['masa','책상'],['ders','수업'],['deniz','바다'],['yıl','해, 년'],['köprü','다리'],['şehir','도시'],['doktor','의사'],['bebek','아기'],['çay','차'],['elma','사과'],['ağaç','나무'],['kuş','새'],['oda','방'],['köy','마을'],['müze','박물관'],['yol','길'],['soru','질문'],['ülke','나라'],['göl','호수'],['çocuk','아이']],
-  s:[[['Kedi','~ler','bahçede'],'고양이들이 정원에 있어요.'],[['Çocuk','~lar','parkta','oynuyor'],'아이들이 공원에서 놀아요.'],[['Kitap','~lar','masada'],'책들은 책상 위에 있어요.'],[['Ev','~ler','çok','büyük'],'집들이 아주 커요.'],[['Öğrenci','~ler','sınıfta'],'학생들은 교실에 있어요.'],[['Kuş','~lar','şarkı','söylüyor'],'새들이 노래해요.'],[['Elma','~lar','kırmızı'],'사과들이 빨개요.'],[['Çiçek','~ler','çok','güzel'],'꽃들이 아주 예뻐요.'],[['Arkadaş','~lar','geldi'],'친구들이 왔어요.'],[['Otobüs','~ler','geç','kaldı'],'버스들이 늦었어요.'],[['Köpek','~ler','havlıyor'],'개들이 짖고 있어요.'],[['Okul','~lar','pazartesi','açık'],'학교들은 월요일에 문을 열어요.'],[['Martı','~lar','denizde'],'갈매기들이 바다에 있어요.'],[['Ağaç','~lar','çok','yeşil'],'나무들이 아주 푸르러요.']]},
- {id:'g2',no:2,ic:'🏠',ko:'-da / -de (-ta / -te)',f:'loc',sub:{ko:'장소: ~에, ~에서'},
-  ex:{ko:'있는 곳이나 하는 곳을 나타내요(~에, ~에서). 모음조화로 <b>-da / -de</b>를 붙여요. 단어가 <b>f s t k ç ş h p</b>로 끝나면 d가 t로 바뀌어 <b>-ta / -te</b>가 돼요.'},
-  rule:[['a ı o u','-da (-ta)'],['e i ö ü','-de (-te)'],['f s t k ç ş h p 끝','d → t']],
-  eg:[['Ben evdeyim.','저는 집에 있어요.'],['Çocuklar parkta oynuyor.','아이들이 공원에서 놀아요.']],
-  tip:{ko:'외우는 주문: <b>Fıstıkçı Şahap</b> (피스특츠 샤합)! 이 단어에 있는 자음(f s t k ç ş h p)으로 끝나면 t를 써요.'},
-  sp:['da','de','ta','te'],T:['da','de','ta','te'],
-  spN:[['ev','집'],['okul','학교'],['masa','책상'],['park','공원'],['kitap','책'],['sokak','골목'],['şehir','도시'],['oda','방'],['banka','은행'],['müze','박물관'],['köy','마을'],['dağ','산'],['deniz','바다'],['market','마트'],['sınıf','교실'],['çarşı','시장'],['otobüs','버스'],['ağaç','나무'],['mutfak','부엌'],['uçak','비행기'],['tren','기차'],['istasyon','역'],['restoran','식당'],['cami','모스크'],['ada','섬'],['yol','길'],['iş','직장'],['bahçe','정원'],['köprü','다리'],['çanta','가방'],['hastane','병원'],['metro','지하철'],['otel','호텔']],
-  s:[[['Kitap','masa','~da'],'책은 책상 위에 있어요.'],[['Annem','mutfak','~ta'],'엄마는 부엌에 있어요.'],[['Çocuklar','park','~ta','oynuyor'],'아이들이 공원에서 놀아요.'],[['Ben','ev','~de','çalışıyorum'],'저는 집에서 일해요.'],[['Kedi','bahçe','~de'],'고양이는 정원에 있어요.'],[['Biz','okul','~da','Türkçe','öğreniyoruz'],'우리는 학교에서 터키어를 배워요.'],[['Babam','iş','~te'],'아빠는 직장에 있어요.'],[['Martılar','köprü','~de'],'갈매기들이 다리 위에 있어요.'],[['Arkadaşım','otobüs','~te'],'친구는 버스 안에 있어요.'],[['Ekmek','market','~te','var'],'마트에 빵이 있어요.'],[['Kuşlar','ağaç','~ta'],'새들이 나무 위에 있어요.'],[['Para','çanta','~da'],'돈은 가방 안에 있어요.'],[['Ninem','hastane','~de'],'할머니는 병원에 계세요.'],[['Öğrenciler','sınıf','~ta'],'학생들은 교실에 있어요.']]},
- {id:'g3',no:3,ic:'🎯',ko:'-a / -e (-ya / -ye)',f:'dat',sub:{ko:'방향: ~에, ~로, ~에게'},
-  ex:{ko:'가는 곳이나 받는 사람을 나타내요(~에, ~로, ~에게). 모음조화로 <b>-a / -e</b>를 붙여요. 단어가 <b>모음으로 끝나면</b> 사이에 y가 들어가 <b>-ya / -ye</b>가 돼요.'},
-  rule:[['a ı o u','-a (-ya)'],['e i ö ü','-e (-ye)'],['모음으로 끝','+ y']],
-  eg:[['Okula gidiyorum.','학교에 가요.'],['Hastaneye gidelim.','병원에 가자.']],
-  tip:{ko:'-p, -ç, -t, -k로 끝나는 긴 단어는 모양이 살짝 바뀌어요 (kitap → kitaba, çocuk → çocuğa). 이건 다음 단계에서 배워요.'},
-  sp:['a','e','ya','ye'],T:['a','e','ya','ye'],
-  spN:[['ev','집'],['okul','학교'],['deniz','바다'],['oda','방'],['banka','은행'],['müze','박물관'],['köy','마을'],['şehir','도시'],['park','공원'],['çarşı','시장'],['istasyon','역'],['cami','모스크'],['ada','섬'],['yol','길'],['tren','기차'],['otel','호텔'],['restoran','식당'],['hastane','병원'],['kedi','고양이'],['anne','엄마'],['baba','아빠'],['arkadaş','친구'],['öğretmen','선생님'],['doktor','의사'],['sinema','영화관'],['dağ','산'],['bahçe','정원'],['iş','직장'],['otobüs','버스']],
-  s:[[['Okul','~a','gidiyorum'],'학교에 가요.'],[['Ev','~e','dönüyorum'],'집에 돌아가요.'],[['Yarın','deniz','~e','gidelim'],'내일 바다에 가자.'],[['Hastane','~ye','gitmen','lazım'],'너는 병원에 가야 해.'],[['Biz','park','~a','gidiyoruz'],'우리는 공원에 가요.'],[['Annem','market','~e','gitti'],'엄마는 마트에 갔어요.'],[['Bu','akşam','sinema','~ya','gidelim'],'오늘 저녁에 영화관에 가자.'],[['Ada','~ya','vapurla','gidiyoruz'],'섬에 배로 가요.'],[['Otobüs','~e','bindim'],'버스를 탔어요.'],[['Müze','~ye','gidelim'],'박물관에 가자.'],[['Babam','iş','~e','gitti'],'아빠는 직장에 갔어요.'],[['Kedi','~ye','su','ver'],'고양이에게 물을 줘.'],[['Öğretmen','~e','sor'],'선생님께 물어봐.'],[['Köy','~e','gidiyoruz'],'시골에 가요.']]},
- {id:'g4',no:4,ic:'💬',ko:'mı / mi / mu / mü',f:'q',end:'?',sub:{ko:'질문: ~예요?, ~해요?'},
-  ex:{ko:'문장 끝에 <b>띄어 써서</b> 질문을 만들어요. 마지막 모음에 따라 네 가지로 바뀌어요: <b>a ı → mı</b>, <b>e i → mi</b>, <b>o u → mu</b>, <b>ö ü → mü</b>.'},
-  rule:[['a ı','mı'],['e i','mi'],['o u','mu'],['ö ü','mü']],
-  eg:[['Çay sıcak mı?','차 뜨거워요?'],['Türkçe zor mu?','터키어 어려워요?']],
-  tip:{ko:'mı는 <b>묻고 싶은 말 바로 뒤</b>에 와요. <b>Sen mi geldin?</b> = 네가 왔어? (다른 사람이 아니라 너?)'},
-  sp:['mı','mi','mu','mü'],T:['mı','mi','mu','mü'],
-  spN:[['sıcak','덥다, 뜨겁다'],['soğuk','춥다'],['güzel','예쁘다'],['büyük','크다'],['küçük','작다'],['kolay','쉽다'],['zor','어렵다'],['uzun','길다'],['kısa','짧다'],['yeni','새롭다'],['eski','오래되다'],['pahalı','비싸다'],['ucuz','싸다'],['yakın','가깝다'],['uzak','멀다'],['mutlu','행복하다'],['yorgun','피곤하다'],['aç','배고프다'],['hasta','아프다'],['doğru','맞다'],['bugün','오늘'],['otobüs','버스'],['ev','집'],['çay','차'],['kahve','커피'],['süt','우유'],['lezzetli','맛있다'],['açık','열려 있다'],['boş','비어 있다'],['Türk','튀르키예 사람']],
-  s:[[['Bu','ev','^mi'],'이게 그 집이에요?'],[['Çay','sıcak','^mı'],'차 뜨거워요?'],[['Otel','yakın','^mı'],'호텔 가까워요?'],[['Bu','kitap','ilginç','^mi'],'이 책 재미있어요?'],[['Kahve','tatlı','^mı'],'커피가 달아요?'],[['Türkçe','zor','^mu'],'터키어 어려워요?'],[['Bu','yol','doğru','^mu'],'이 길이 맞아요?'],[['Hava','soğuk','^mu'],'날씨가 추워요?'],[['Bu','otobüs','^mü'],'이게 그 버스예요?'],[['Bu','çiçek','güzel','^mi'],'이 꽃 예뻐요?'],[['Sınav','bugün','^mü'],'시험이 오늘이에요?'],[['Ekmek','taze','^mi'],'빵이 신선해요?'],[['Müze','açık','^mı'],'박물관 문 열었어요?'],[['Film','uzun','^mu'],'영화가 길어요?']]}
 ];
-const GR_N=GRAM[0].spN;
+const GR_N=(GRAM[0]&&GRAM[0].spN)||[];
 const GR_FREE=99;
 let GR=null;
 function grJoin(tk,hole){let o='';tk.forEach((x,i)=>{const at=x[0]==='~',w=(at||x[0]==='^')?x.slice(1):x,v=i===hole?'<i class="grh">?</i>':esc(w);o+=(at||!o?'':' ')+v});return o}
@@ -1642,10 +1611,8 @@ $('grQuit').onclick=grQuit;
 const GR_OPEN={A:true};
 function grTab(){const st=S.gram||{};
  const card=g=>{const x=st[g.id]||{};return `<button class="mitem grit" type="button" data-gr="${g.id}"><span class="mi">${g.ic}</span><span><b lang="ko">${esc(g.ko)}</b><small>${esc(g.sub.ko)}</small></span><span class="tag">${x.st?'⭐'.repeat(x.st):'A1'}</span></button>`};
- return `<h2 class="hph">문법</h2><p class="ysub" style="margin:0 2px 6px">터키어는 단어 뒤에 어미를 붙여요. 어미 모양은 <b>모음조화</b>로 바뀌어요. 짧은 설명 뒤에 게임으로 익혀요: 스피드, 빈칸, 문장 만들기, OX</p>
-  <div class="trvh"><b>모음조화 한눈에</b><div class="trvg"><div><span>뒤 모음</span><b>a ı o u</b></div><div><span>앞 모음</span><b>e i ö ü</b></div></div><small>단어의 <b>마지막 모음</b>이 어미의 모음을 정해요. ev → ev<b>ler</b>, okul → okul<b>lar</b></small></div>
-  <p class="msec grsec2">A1 · 기초 어미</p><div class="mlist">${GRAM.map(card).join('')}</div>
-  <p class="grsoon">🔒 소유 (-ım, -im), 과거 (-dı, -di), 현재진행 (-iyor) … 곧 추가돼요</p>`}
+ if(!GRAM.length)return `<h2 class="hph">문법</h2><div class="trvh grwait"><b>문법은 준비 중이에요</b><small>아슬르 선생님이 한국 사람을 위한 터키어 문법 설명과 게임을 준비하고 있어요. 조금만 기다려 주세요! <b>Yakında!</b></small></div>`;
+ return `<h2 class="hph">문법</h2><div class="mlist">${GRAM.map(card).join('')}</div>`}
 // ---------- 🐱 지붕 고양이 (Çatı Kedisi): 이스탄불 지붕 횡스크롤 러너 + 단어 고르기 ----------
 const CR={on:false};
 function crTier(id){const L=lvById(id);return(L?L.words:[]).filter(w=>!w.parent&&w.ko.length<=12&&w.tr&&w.tr.length<=40)}
@@ -2481,8 +2448,8 @@ async function offerRestore(){try{if(DBK.has()||S.wiped||S.noRest)return;const a
  if(confirm(L2('Bu telefonda eski bir kaydın var. Yedek listesini açalım mı?','이 휴대폰에 이전 기록이 있어요. 백업 목록을 열까요?')))BK.open()}catch(e){}}
 // ---------- güncelleme notları ----------
 const NOTES=[
- ['1.1','2026-12-11',{tr:['A1–A2 ve B1–B2 kelimeleri'],ko:['새 단계: A1–A2 초급 1,136개, B1–B2 중급 1,576개 — 토픽 버전 단어를 터키어 학습용으로 정리 (같은 터키어는 하나로 합치고, 한국에만 있는 말은 뺌), 예문 포함','지금까지의 A1 319개는 「첫걸음 · 여행·생활」로 이름이 바뀌어 맨 앞에 있어요']}],
- ['1.0','2026-12-11',{tr:['Deongi Türkçe: Koreliler için Türkçe öğrenme uygulaması'],ko:['덩이 터키어 첫 버전: 한국 사람을 위한 터키어 공부 앱','A1 기초 단어 319개, 15개 주제 (인사, 숫자, 가족, 음식, 집, 장소, 교통, 시간, 날씨, 색과 모습, 몸, 동물, 학교와 일, 쇼핑, 동사), 단어마다 예문','문법 게임: 복수 -lar/-ler, 장소 -da/-de, 방향 -a/-e, 의문 mı/mi/mu/mü — 모음조화를 게임으로 익혀요','퀴즈, 카드, 복습, 오늘의 퀴즈, 지붕 고양이 미니게임','터키어 음성: Azure 에멜(여)·아흐메트(남)']}]
+ ['1.1','2026-12-11',{tr:['A1–A2 ve B1–B2 kelimeleri'],ko:['새 단계: A1–A2 초급 1,136개, B1–B2 중급 1,576개 — 토픽 버전 단어를 터키어 학습용으로 정리 (같은 터키어는 하나로 합치고, 한국에만 있는 말은 뺌), 예문 포함','지금까지의 A1 319개는 「첫걸음 · 여행·생활」로 이름이 바뀌어 맨 앞에 있어요','문법은 아슬르 선생님이 준비 중이에요 (곧 공개)']}],
+ ['1.0','2026-12-11',{tr:['Deongi Türkçe: Koreliler için Türkçe öğrenme uygulaması'],ko:['덩이 터키어 첫 버전: 한국 사람을 위한 터키어 공부 앱','A1 기초 단어 319개, 15개 주제 (인사, 숫자, 가족, 음식, 집, 장소, 교통, 시간, 날씨, 색과 모습, 몸, 동물, 학교와 일, 쇼핑, 동사), 단어마다 예문','퀴즈, 카드, 복습, 오늘의 퀴즈, 지붕 고양이 미니게임','터키어 음성: Azure 에멜(여)·아흐메트(남)']}]
 ];
 function renderNotes(){// tarihe göre grupla; yalnızca en yeni gün açık, diğerleri kapalı
  const ko=S.lang==='ko',g=[];NOTES.forEach(([v,d,n])=>{let x=g.find(y=>y.d===d);if(!x)g.push(x={d,v:[],it:[]});x.v.push(v);x.it.push(...n[S.lang])});
@@ -2845,7 +2812,7 @@ applyLang();
 
 $('iScene').innerHTML=DSC.istSVG('auto');DSC.istFit($('iScene'));$('iMascot').innerHTML=art();
 /* ── 오프닝 안내 (덩이의 소개) ── */
-const GD={"tr": {"ui": {"skip": "Geç ›", "tap": "dokun ›", "start": "Başla!", "l1": "başlangıç", "l2": "orta", "l3": "ileri", "soon": "yakında!", "sun": "gün · güneş"}, "s": [["hello", "Herkese merhaba! <b>덩이</b>'ye hoş geldiniz!", "jump"], ["wonju", "<b>덩이</b>, Türkiye'de yaşayan ve Korece öğrenmeye gönül vermiş herkes için <b>Wonju</b> tarafından oluşturulmuş bir Korece öğrenme uygulamasıdır.", "wave"], ["roof", "<b>Korece öğrenme yolculuğunuzda ihtiyaç duyabileceğiniz her şey, tek bir çatı altında!</b> Bu mottoyla yola çıkarak uygulamamızdaki içerikleri farklı öğrenme amaçlarına göre kategorilere ayırdık.", "squish"], ["levels", "Koreceye yeni başlayanlar ve hobi olarak öğrenenler için <b>A1-A2, B1-B2</b> ve <b>C1-C2</b> seviyelerinde kelime çalışmaları hazırladık.", "bounce"], ["topik", "TOPIK sınavına hazırlananlar, Kore'de eğitim almak veya iş hayatında Koreceyi kullanmak isteyenler için ise <b>TOPIK I (1-2급)</b> ve <b>TOPIK II (3-6급)</b> kelime kategorilerini oluşturduk.", "jump"], ["hanja", "Ayrıca, ileri seviyede Korece öğrenmek ve TOPIK II'de 5. ve 6. seviyelere ulaşmak isteyenler için <b>Hanja (한자)</b> çalışmalarına da yer verdik.", "wiggle"], ["grow", "Üstelik içeriklerimiz <b>sürekli güncelleniyor</b> ve her geçen gün geliştiriliyor.", "spin"], ["all", "Korece öğrenmek için ihtiyaç duyabileceğiniz bu kadar kapsamlı içeriği daha önce bir arada görmüş müydünüz?", "wave"], ["end", "Şimdi keşfetme sırası sizde! Korece öğrenme yolculuğunuzda yeni yol arkadaşınız: <b>덩이</b>!", "spin"]]}, "ko": {"ui": {"skip": "건너뛰기 ›", "tap": "터치 ›", "start": "시작!", "l1": "입문", "l2": "중급", "l3": "고급", "soon": "곧 출시!", "sun": "날 · 해"}, "s": [["hello", "안녕하세요! <b>덩이 터키어</b>에 오신 것을 환영합니다.", "jump"], ["wonju", "<b>덩이 터키어</b>는 터키어를 배우고 싶은 한국 사람들을 위해 만든 앱이에요.", "wave"], ["levels", "<b>첫걸음</b>에서는 인사, 숫자, 음식, 교통처럼 여행과 생활에 바로 쓰는 말부터 배워요. 그다음 <b>A1–A2</b>, <b>B1–B2</b>로 이어져요.", "bounce"], ["grow", "터키어는 한국어처럼 동사가 끝에 오고, 조사처럼 어미를 붙여요. <b>문법 게임</b>으로 쉽게 익혀 봐요.", "spin"], ["end", "자, 이제 이스탄불로 터키어 여행을 떠나 볼까요? <b>Hadi başlayalım!</b>", "spin"]]}};
+const GD={"tr": {"ui": {"skip": "Geç ›", "tap": "dokun ›", "start": "Başla!", "l1": "başlangıç", "l2": "orta", "l3": "ileri", "soon": "yakında!", "sun": "gün · güneş"}, "s": [["hello", "Herkese merhaba! <b>덩이</b>'ye hoş geldiniz!", "jump"], ["wonju", "<b>덩이</b>, Türkiye'de yaşayan ve Korece öğrenmeye gönül vermiş herkes için <b>Wonju</b> tarafından oluşturulmuş bir Korece öğrenme uygulamasıdır.", "wave"], ["roof", "<b>Korece öğrenme yolculuğunuzda ihtiyaç duyabileceğiniz her şey, tek bir çatı altında!</b> Bu mottoyla yola çıkarak uygulamamızdaki içerikleri farklı öğrenme amaçlarına göre kategorilere ayırdık.", "squish"], ["levels", "Koreceye yeni başlayanlar ve hobi olarak öğrenenler için <b>A1-A2, B1-B2</b> ve <b>C1-C2</b> seviyelerinde kelime çalışmaları hazırladık.", "bounce"], ["topik", "TOPIK sınavına hazırlananlar, Kore'de eğitim almak veya iş hayatında Koreceyi kullanmak isteyenler için ise <b>TOPIK I (1-2급)</b> ve <b>TOPIK II (3-6급)</b> kelime kategorilerini oluşturduk.", "jump"], ["hanja", "Ayrıca, ileri seviyede Korece öğrenmek ve TOPIK II'de 5. ve 6. seviyelere ulaşmak isteyenler için <b>Hanja (한자)</b> çalışmalarına da yer verdik.", "wiggle"], ["grow", "Üstelik içeriklerimiz <b>sürekli güncelleniyor</b> ve her geçen gün geliştiriliyor.", "spin"], ["all", "Korece öğrenmek için ihtiyaç duyabileceğiniz bu kadar kapsamlı içeriği daha önce bir arada görmüş müydünüz?", "wave"], ["end", "Şimdi keşfetme sırası sizde! Korece öğrenme yolculuğunuzda yeni yol arkadaşınız: <b>덩이</b>!", "spin"]]}, "ko": {"ui": {"skip": "건너뛰기 ›", "tap": "터치 ›", "start": "시작!", "l1": "입문", "l2": "중급", "l3": "고급", "soon": "곧 출시!", "sun": "날 · 해"}, "s": [["hello", "안녕하세요! <b>덩이 터키어</b>에 오신 것을 환영합니다.", "jump"], ["wonju", "<b>덩이 터키어</b>는 터키어를 배우고 싶은 한국 사람들을 위해 만든 앱이에요.", "wave"], ["levels", "<b>첫걸음</b>에서는 인사, 숫자, 음식, 교통처럼 여행과 생활에 바로 쓰는 말부터 배워요. 그다음 <b>A1–A2</b>, <b>B1–B2</b>로 이어져요.", "bounce"], ["grow", "터키어는 한국어처럼 동사가 끝에 오고, 조사처럼 어미를 붙여요. <b>문법</b>은 아슬르 선생님과 함께 곧 준비할게요.", "spin"], ["end", "자, 이제 이스탄불로 터키어 여행을 떠나 볼까요? <b>Hadi başlayalım!</b>", "spin"]]}};
 let gdLang=null;
 const gdT=()=>GD[gdLang]||GD[S.lang]||GD[Object.keys(GD)[0]];
 /* 음성 나레이션: audio/guide/<언어>/01.mp3 … 09.mp3 를 올린 뒤 해당 언어를 true 로 바꾸세요. */
